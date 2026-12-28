@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#08120D">
+<title>爬了么 PALA · 山野无碍</title>
+<meta name="description" content="爬了么 PALA：为视障、听障、上肢缺失、下肢缺失与护理型人群，提供路线、辅具租赁、陪护与安全服务的无障碍户外方案。">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="爬了么">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-mountain" viewBox="0 0 24 24"><path d="M2.8 19.2 9 7l4.1 7.2 2.3-3.7 5.8 8.7Z"/><path d="m7.1 12.5 1.9 3.1M15.8 14.5l1.4 1.9"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="5.2" cy="18.8" r="2.2"/><circle cx="18.8" cy="5.2" r="2.2"/><path d="M7.4 18.8h4.2a3.6 3.6 0 0 0 3.6-3.6v-1.4a3.6 3.6 0 0 1 3.6-3.6"/></symbol>
+    <symbol id="i-exo" viewBox="0 0 24 24"><path d="M8 4.2v5.1M16 4.2v5.1M6.2 9.3h11.6M7.3 9.3l-.8 5.1M16.7 9.3l.8 5.1M6.5 14.4l-.3 4.1M17.5 14.4l.3 4.1M4.8 18.9h3.1M16.1 18.9h3.1"/><circle cx="6.5" cy="14.4" r="1.2"/><circle cx="17.5" cy="14.4" r="1.2"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5.2" width="17" height="15" rx="3"/><path d="M7.6 3.2v4M16.4 3.2v4M3.5 9.5h17"/><path d="M8 13.2h.01M12 13.2h.01M16 13.2h.01M8 16.7h.01M12 16.7h.01"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c.7-4.2 3.6-6.4 7.5-6.4S18.8 16.8 19.5 21"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="6.7"/><path d="m16 16 4.1 4.1"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.4"/><circle cx="15" cy="17" r="2.4"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9.8a6 6 0 0 0-12 0c0 7-2.4 7-2.4 8.4h16.8C20.4 16.8 18 16.8 18 9.8Z"/><path d="M9.7 21a2.5 2.5 0 0 0 4.6 0"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10.2c0 5.3-8 11-8 11s-8-5.7-8-11a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H5M10.5 6.5 5 12l5.5 5.5"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 4.5h11v16L12 16.4l-5.5 4.1Z"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.4 10.8 7.2-4.2M8.4 13.2l7.2 4.2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2"/></symbol>
+    <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2.5" y="7" width="17" height="10" rx="3"/><path d="M22 10.5v3"/><path d="M6 10.5v3M9.5 10.5v3"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13.5 2.5-7 11h5l-1 8 7-11h-5Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.8 20 6v5.7c0 4.9-3.2 8.1-8 9.5-4.8-1.4-8-4.6-8-9.5V6Z"/><path d="m8.8 11.9 2.2 2.2 4.3-4.3"/></symbol>
+    <symbol id="i-sos" viewBox="0 0 24 24"><path d="M12 3v7M12 14v.01"/><path d="M10.3 3.8a9 9 0 1 1-3.1 2.1"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.2 3.5 9 8.1 6.8 10a14 14 0 0 0 7.1 7.1l1.9-2.2 4.7 2.8c.3.2.4.5.3.9-.5 1.8-2.2 3-4.1 2.8C9.4 20.7 3.3 14.6 2.5 7.3c-.2-1.9 1-3.6 2.8-4.1.4-.1.7 0 .9.3Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.3 4.3L19 7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="i-navigation" viewBox="0 0 24 24"><path d="m20.5 3.5-8 17-2.1-6.4-6.4-2.1Z"/><path d="m20.5 3.5-10.1 10.1"/></symbol>
+    <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.3" r="1.8"/><path d="m11.2 9.1 2.6 2.1.5 5.1-2.2 4.2M13.8 11.2l3.1 3.1M11.8 12.6l-3.2 2.1-1.2 5.8"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9Z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.4-3.6 2.6-5.5 6-5.5s5.6 1.9 6 5.5"/><path d="M16 5.4a3.1 3.1 0 0 1 0 6M17.7 14.8c2.1.5 3.2 2.2 3.4 5.2"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 10.8v5M12 7.5v.01"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.8" y="13" width="4" height="7" rx="2"/><rect x="17.2" y="13" width="4" height="7" rx="2"/></symbol>
+    <symbol id="i-tent" viewBox="0 0 24 24"><path d="M12 4 2.5 20h19Z"/><path d="m12 10 4 10M12 10l-4 10"/></symbol>
+    <symbol id="i-wheelchair" viewBox="0 0 24 24"><circle cx="10" cy="4.1" r="1.8"/><path d="M8.3 8.2h4.1l1 5.1h4.2M8.3 8.2l-.5 5.5h5.7l2.2 4.6M12.4 13.7a5.3 5.3 0 1 1-5.4 5.4"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4C9.5 4 4 9.3 4 16.2c0 2.1.8 3.5 1.6 4.1C7 12.8 12.2 9 18 7.7c-4.6 2.6-8.4 6.4-10 12.5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.4 12S6 5.8 12 5.8 21.6 12 21.6 12 18 18.2 12 18.2 2.4 12 2.4 12Z"/><circle cx="12" cy="12" r="3.1"/></symbol>
+    <symbol id="i-ear" viewBox="0 0 24 24"><path d="M7.2 9.2c0-3.5 2.3-5.8 5.4-5.8 3.3 0 5.4 2.2 5.4 5.2 0 2.8-2 4.1-3.4 5.5-1.2 1.2-1.5 2.2-1.5 3.4 0 2.1-1.3 3.3-3.2 3.3-1.7 0-3-1-3.6-2.5"/><path d="M10.1 9.2c0-1.6 1-2.8 2.6-2.8 1.5 0 2.5 1 2.5 2.4 0 1.7-1.2 2.3-2.1 3.4-.6.7-.8 1.4-.8 2.2"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8.1 11.2V6.4a1.5 1.5 0 0 1 3 0v4.4M11.1 10.8V4.7a1.5 1.5 0 0 1 3 0v6.1M14.1 10.8V6.1a1.5 1.5 0 0 1 3 0v6.4M17.1 12.5V8.4a1.5 1.5 0 0 1 3 0v7.1c0 3.9-2.4 6.2-6.3 6.2-3.1 0-4.7-1.5-6-3.7l-2.2-4a1.5 1.5 0 0 1 2.5-1.6l2 2.2"/></symbol>
+    <symbol id="i-leg" viewBox="0 0 24 24"><path d="M8.2 3.2h6.1l.8 7.5-2.5 3.2 2.3 7.1M11.5 13.9l-3.1 7M12.3 21h3.2M16.9 21h3.4"/><circle cx="11.2" cy="13.9" r="1.2"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 5.9a5.2 5.2 0 0 0-7.4 0L12 7.3l-1.4-1.4a5.2 5.2 0 0 0-7.4 7.4L12 22l8.8-8.7a5.2 5.2 0 0 0 0-7.4Z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol>
+  </defs>
+</svg>
+
+<div class="stage">
+  <div class="stage-bg" aria-hidden="true">
+    <div class="stage-noise"></div>
+    <svg class="stage-contours" viewBox="0 0 1440 1080" preserveAspectRatio="xMidYMid slice">
+      <g fill="none" stroke="currentColor" stroke-width="1">
+        <path d="M-120 920c180-45 240-200 400-205s225 160 385 110 220-225 420-185 245 220 475 155"/>
+        <path d="M-110 958c190-46 250-206 416-211s232 163 397 112 226-229 432-189 251 225 486 158"/>
+        <path d="M-100 997c200-47 261-212 433-217s239 166 409 114 232-233 444-192 258 230 499 161"/>
+        <path d="M-90 1037c210-49 272-218 451-223s246 169 421 116 238-237 456-196 265 235 512 165"/>
+        <path d="M1020-80c-40 160 59 217 20 350s-194 157-163 304 202 164 162 315 30 213 68 284"/>
+        <path d="M1061-80c-42 165 60 224 20 361s-198 162-166 313 206 169 165 324 31 220 70 292"/>
+        <path d="M1102-80c-44 171 62 230 21 371s-201 168-169 322 210 174 168 333 32 227 72 301"/>
+        <path d="M-80 255c180 68 243 8 370 67s150 204 294 203 192-154 336-131 181 154 320 169"/>
+        <path d="M-88 298c187 70 252 8 383 69s155 211 304 210 198-159 347-135 188 159 331 175"/>
+        <path d="M-96 342c193 73 261 9 397 71s160 218 314 217 205-164 359-139 194 164 342 180"/>
+      </g>
+    </svg>
+  </div>
+
+  <header class="stage-head">
+    <a class="stage-brand" href="#" aria-label="爬了么首页">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="12.5" fill="#D9FF6B"/>
+        <path d="M8.4 28.4 16.2 12.9l4.5 8.4 2.9-4.5 7.6 11.6" fill="none" stroke="#08120D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="16.2" cy="12.9" r="2.1" fill="#08120D"/>
+        <path d="M11.1 31.7c5.8-2.2 10.7 1.7 17.6-1" fill="none" stroke="#08120D" stroke-width="1.4" stroke-linecap="round" opacity=".35"/>
+      </svg>
+      <span class="stage-brand-text"><strong>爬了么</strong><em>PALA · ACCESSIBLE WILD</em></span>
+    </a>
+    <p class="stage-statement">让每一座山，<br><span>都有一条属于你的路。</span></p>
+    <div class="stage-status">
+      <span class="status-live"><i></i> 无障碍户外 · 杭州</span>
+      <span class="stage-year">EST. 2026</span>
+    </div>
+  </header>
+
+  <main class="cluster">
+    <!-- Left companion screen -->
+    <div class="side-device side-left" aria-hidden="true">
+      <div class="phone side-phone">
+        <div class="side-island"></div>
+        <div class="side-screen">
+          <div class="side-status"><span>9:41</span><span class="side-sig">●●●</span></div>
+          <div class="side-route-hero">
+            <img src="assets/forest-deep.jpg" alt="">
+            <div class="side-route-shade"></div>
+            <div class="side-back"><svg class="icon"><use href="#i-arrow-left"/></svg></div>
+            <div class="side-route-copy">
+              <span class="side-tag">L2 · 轻量</span>
+              <h2>云栖竹径</h2>
+              <p>无障碍环线 · 西湖群山</p>
+            </div>
+          </div>
+          <div class="side-route-body">
+            <div class="side-stats">
+              <div><strong>6.8</strong><span>公里</span></div>
+              <div><strong>2:20</strong><span>预计</span></div>
+              <div><strong>312</strong><span>爬升 m</span></div>
+            </div>
+            <div class="side-fit">
+              <div class="side-fit-head"><span>装备适配</span><strong>Aster H3</strong></div>
+              <div class="side-fit-row">
+                <div class="fit-ring small"><span>98<small>%</small></span></div>
+                <ul>
+                  <li><i></i>预计耗电 62%</li>
+                  <li><i></i>最大坡度 12°</li>
+                  <li><i></i>中途换电 1 次</li>
+                </ul>
+              </div>
+            </div>
+            <div class="side-chart">
+              <div class="side-chart-head"><span>路线剖面</span><span>420 m</span></div>
+              <svg viewBox="0 0 300 86" preserveAspectRatio="none">
+                <defs><linearGradient id="sideArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9FF6B" stop-opacity=".35"/><stop offset="1" stop-color="#D9FF6B" stop-opacity="0"/></linearGradient></defs>
+                <path d="M0 72 C22 70 30 60 49 58 S84 65 104 53 129 28 152 31 178 47 201 37 233 11 258 18 281 30 300 21 V86 H0Z" fill="url(#sideArea)"/>
+                <path d="M0 72 C22 70 30 60 49 58 S84 65 104 53 129 28 152 31 178 47 201 37 233 11 258 18 281 30 300 21" fill="none" stroke="#D9FF6B" stroke-width="2"/>
+                <circle cx="152" cy="31" r="4" fill="#08120D" stroke="#D9FF6B" stroke-width="2"/>
+                <circle cx="258" cy="18" r="4" fill="#08120D" stroke="#D9FF6B" stroke-width="2"/>
+              </svg>
+              <div class="side-chart-labels"><span>0</span><span>3.2 km · 换电</span><span>6.8</span></div>
+            </div>
+            <div class="side-alert"><span class="pulse-dot"></span><p>全程 0 处台阶 · 3 个避险点</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="side-caption"><span>01</span> PLAN / 规划</div>
+    </div>
+
+    <!-- Main interactive phone -->
+    <div class="phone main-phone" id="app">
+      <div class="screen">
+        <div class="dynamic-island"></div>
+        <div class="statusbar" aria-hidden="true">
+          <span class="status-time">9:41</span>
+          <span class="status-icons">
+            <span class="signal"><i></i><i></i><i></i><i></i></span>
+            <svg class="wifi" viewBox="0 0 18 13" aria-hidden="true"><path d="M1 4.2a12.5 12.5 0 0 1 16 0M3.8 7.3a8.5 8.5 0 0 1 10.4 0M6.6 10.2a4.5 4.5 0 0 1 4.8 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="9" cy="12.2" r="1" fill="currentColor"/></svg>
+            <span class="battery-mini"><i></i></span>
+          </span>
+        </div>
+
+        <div class="app-body" id="appBody">
+          <div class="pages" id="pages">
+            <!-- HOME -->
+            <section class="page page-home is-active" data-page="home">
+              <div class="page-scroll">
+                <header class="home-head">
+                  <div class="avatar-wrap">
+                    <img class="avatar" src="assets/avatar.jpg" alt="林澄的头像">
+                    <span class="avatar-status"></span>
+                  </div>
+                  <div class="home-greet">
+                    <p class="eyebrow">早上好，林澄</p>
+                    <p class="location"><svg class="icon"><use href="#i-pin"/></svg>杭州 · 西湖群山</p>
+                  </div>
+                  <button class="icon-btn notify-btn" id="notifyBtn" aria-label="查看通知">
+                    <svg class="icon"><use href="#i-bell"/></svg><i class="notify-dot"></i>
+                  </button>
+                </header>
+
+                <h1 class="home-title">这个周末，<br>想爬<span class="lime">哪座山</span>？</h1>
+                <p class="lede home-lede">先匹配身体与辅具，再选一条真正走得通的路。</p>
+
+                <button class="search-trigger" id="searchBtn">
+                  <svg class="icon"><use href="#i-search"/></svg>
+                  <span>搜索路线、山峰或辅具</span>
+                  <kbd>⌘ K</kbd>
+                </button>
+
+                <article class="hero-card" data-route="yunqi" role="button" tabindex="0" aria-label="查看云栖竹径路线详情">
+                  <img class="hero-img" src="assets/hero-hikers.jpg" alt="徒步者在山脊上行走">
+                  <div class="hero-shade"></div>
+                  <div class="hero-topline">
+                    <span class="glass-pill"><i class="pulse-dot"></i> 本周末 · 96% 适配</span>
+                    <button class="glass-round js-save" aria-label="收藏云栖竹径"><svg class="icon"><use href="#i-bookmark"/></svg></button>
+                  </div>
+                  <div class="hero-copy">
+                    <p class="hero-kicker">WEEKEND PICK · 西湖群山</p>
+                    <h2>云栖竹径</h2>
+                    <p class="hero-meta"><span>6.8 km</span><i></i><span>2h 20m</span><i></i><span>爬升 312m</span></p>
+                    <div class="hero-bottom">
+                      <div class="hero-tags"><span class="tag">L2 轻量</span><span class="tag tag-lime">外骨骼适配</span></div>
+                      <span class="hero-go"><svg class="icon"><use href="#i-arrow-up-right"/></svg></span>
+                    </div>
+                  </div>
+                </article>
+
+                <div class="quick-grid">
+                  <button class="quick-card" id="fitBtn">
+                    <span class="quick-icon"><svg class="icon"><use href="#i-sliders"/></svg></span>
+                    <span class="quick-copy"><strong>适配测试</strong><small>3 分钟 · 找到组合</small></span>
+                  </button>
+                  <button class="quick-card" data-goto="gear">
+                    <span class="quick-icon"><svg class="icon"><use href="#i-exo"/></svg></span>
+                    <span class="quick-copy"><strong>装备租赁</strong><small>12 款可租</small></span>
+                  </button>
+                  <button class="quick-card" data-goto="trip">
+                    <span class="quick-icon"><svg class="icon"><use href="#i-shield"/></svg></span>
+                    <span class="quick-copy"><strong>独行守护</strong><small class="on">已开启</small></span>
+                  </button>
+                </div>
+
+                <button class="audience-bar" id="servicesBtn" aria-label="按人群查看服务">
+                  <span class="audience-icon"><svg class="icon"><use href="#i-grid"/></svg></span>
+                  <span class="audience-copy"><strong>按人群找服务</strong><small>视障 · 听障 · 上肢缺失 · 下肢缺失 · 护理型</small></span>
+                  <span class="audience-count">5 类</span>
+                  <svg class="icon audience-arrow"><use href="#i-arrow-right"/></svg>
+                </button>
+
+                <div class="section-head">
+                  <div><p class="eyebrow">MATCHED FOR YOU</p><h3>为你挑的路线</h3></div>
+                  <button class="text-btn" data-goto="routes">全部 <svg class="icon"><use href="#i-arrow-right"/></svg></button>
+                </div>
+
+                <div class="route-rail">
+                  <article class="mini-route" data-route="jiuxi" role="button" tabindex="0">
+                    <div class="mini-route-media"><img src="assets/forest-light.jpg" alt="九溪林间步道"><span class="match-badge">91%</span><span class="tag mini-tag">L1 轻松</span></div>
+                    <div class="mini-route-copy"><h4>九溪十八涧</h4><p>4.2 km · 1h 30m · 轮椅可达</p></div>
+                  </article>
+                  <article class="mini-route" data-route="shili" role="button" tabindex="0">
+                    <div class="mini-route-media"><img src="assets/hiker-view.jpg" alt="十里琅珰山脊"><span class="match-badge">84%</span><span class="tag mini-tag">L3 挑战</span></div>
+                    <div class="mini-route-copy"><h4>十里琅珰</h4><p>8.6 km · 3h 40m · 外骨骼适配</p></div>
+                  </article>
+                </div>
+
+                <article class="exo-banner" data-goto="gear" role="button" tabindex="0">
+                  <div class="exo-banner-copy">
+                    <p class="eyebrow">RENT · NOT OWN</p>
+                    <h3>把山，<br>穿在身上。</h3>
+                    <p>Aster H3 助力外骨骼<br><span>日租 ¥168 起 · 含换电与维保</span></p>
+                    <span class="banner-link">去挑装备 <svg class="icon"><use href="#i-arrow-right"/></svg></span>
+                  </div>
+                  <div class="exo-banner-art">
+                    <img src="assets/exo-hero.svg" alt="Aster H3 外骨骼结构示意图">
+                  </div>
+                </article>
+
+                <div class="safety-strip">
+                  <span class="safety-shield"><svg class="icon"><use href="#i-shield"/></svg></span>
+                  <div><strong>独行守护已开启</strong><p>实时位置共享 · 3 位紧急联系人 · 就近救援站已接入</p></div>
+                  <span class="live-chip">LIVE</span>
+                </div>
+
+                <div class="home-footer-mark">
+                  <svg class="logo mini"><rect width="40" height="40" rx="12.5" fill="#D9FF6B"/><path d="M8.4 28.4 16.2 12.9l4.5 8.4 2.9-4.5 7.6 11.6" fill="none" stroke="#08120D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16.2" cy="12.9" r="2.1" fill="#08120D"/></svg>
+                  <p>山野无碍，自由有路。</p>
+                  <span>PALA / 2026</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- ROUTES -->
+            <section class="page page-routes" data-page="routes">
+              <div class="page-scroll">
+                <header class="page-head">
+                  <div><p class="eyebrow">128 TRAILS · FIELD CHECKED</p><h1>山野路线</h1></div>
+                  <button class="icon-btn" id="filterBtn" aria-label="筛选路线"><svg class="icon"><use href="#i-sliders"/></svg></button>
+                </header>
+                <p class="lede">每条路，都标注了坡度、台阶与辅具适配度。</p>
+
+                <div class="map-card">
+                  <svg class="map-art" viewBox="0 0 360 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="mapFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#13281D"/><stop offset="1" stop-color="#09150F"/></linearGradient>
+                      <filter id="glowMap"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                    </defs>
+                    <rect width="360" height="250" fill="url(#mapFade)"/>
+                    <g fill="none" stroke="#B9D9BE" stroke-opacity=".12" stroke-width="1">
+                      <path d="M-20 198c45-37 88-20 120-58s59-93 116-79 77 78 165 49"/>
+                      <path d="M-30 218c50-40 94-22 128-63s62-100 123-85 82 84 175 53"/>
+                      <path d="M-40 238c55-43 101-25 137-68s66-107 131-91 87 90 186 57"/>
+                      <path d="M-30 80c48 42 87 15 123 42s47 91 101 105 79-7 152 18"/>
+                      <path d="M-42 58c52 46 95 16 133 46s51 98 110 113 84-8 163 19"/>
+                      <path d="M28-20c22 51-10 88 20 125s70 38 87 85 2 66 26 96"/>
+                      <path d="M55-20c24 55-11 96 22 136s76 41 94 92 2 71 28 104"/>
+                      <path d="M285-20c-18 51 8 89-18 126s-61 38-77 85-2 66-23 96"/>
+                    </g>
+                    <g fill="#D9FF6B" opacity=".06">
+                      <circle cx="214" cy="125" r="54"/><circle cx="214" cy="125" r="31"/>
+                    </g>
+                    <path d="M82 198c35-8 44-36 72-47s31-41 55-49 31 15 50 2 24-30 47-38" fill="none" stroke="#D9FF6B" stroke-width="2.6" stroke-linecap="round" filter="url(#glowMap)"/>
+                    <path d="M82 198c35-8 44-36 72-47s31-41 55-49 31 15 50 2 24-30 47-38" fill="none" stroke="#E9FFB0" stroke-width="1.1" stroke-dasharray="1 6" stroke-linecap="round"/>
+                    <path d="M238 62c15 17 34 27 57 43" fill="none" stroke="#FFB86B" stroke-width="1.8" stroke-dasharray="4 5" stroke-linecap="round"/>
+                    <g>
+                      <circle cx="82" cy="198" r="5.5" fill="#D9FF6B"/><circle cx="82" cy="198" r="10" fill="none" stroke="#D9FF6B" stroke-opacity=".3"/>
+                      <circle cx="154" cy="151" r="3.5" fill="#0B1A12" stroke="#D9FF6B" stroke-width="2"/>
+                      <circle cx="209" cy="102" r="3.5" fill="#0B1A12" stroke="#D9FF6B" stroke-width="2"/>
+                      <circle cx="306" cy="66" r="6" fill="#0B1A12" stroke="#D9FF6B" stroke-width="2.5"/>
+                      <circle cx="306" cy="66" r="2" fill="#D9FF6B"/>
+                      <circle cx="267" cy="87" r="4" fill="#FFB86B"/>
+                    </g>
+                    <g fill="#DCE8DB" font-family="Manrope, sans-serif" font-size="8.5" opacity=".55">
+                      <text x="60" y="222">龙井村</text><text x="142" y="139">竹影台</text><text x="189" y="88">五云山</text><text x="278" y="52">梅家坞</text>
+                    </g>
+                    <g stroke="#FFB86B" stroke-width="1" opacity=".55"><path d="m258 72 9 8M267 72l-9 8"/></g>
+                  </svg>
+                  <div class="map-overlay-top">
+                    <span class="map-title"><svg class="icon"><use href="#i-navigation"/></svg> 杭州 · 西湖群山</span>
+                    <span class="map-live"><i></i> 实时</span>
+                  </div>
+                  <div class="map-legend">
+                    <span><i class="dot-lime"></i>推荐路线</span><span><i class="dot-orange"></i>风险段</span><span><i class="dot-mint"></i>3 个换电点</span>
+                  </div>
+                  <button class="map-expand" id="mapExpand" aria-label="放大地图"><svg class="icon"><use href="#i-plus"/></svg></button>
+                </div>
+
+                <div class="chip-row" id="routeChips">
+                  <button class="chip is-on">全部</button>
+                  <button class="chip"><svg class="icon"><use href="#i-wheelchair"/></svg>轮椅</button>
+                  <button class="chip"><svg class="icon"><use href="#i-exo"/></svg>外骨骼</button>
+                  <button class="chip"><svg class="icon"><use href="#i-walk"/></svg>义肢</button>
+                  <button class="chip">视障</button>
+                </div>
+
+                <div class="section-head">
+                  <div><p class="eyebrow">BEST MATCH</p><h3>最适合你</h3></div>
+                  <span class="sorted">按适配度 <svg class="icon"><use href="#i-chevron-down"/></svg></span>
+                </div>
+
+                <div class="route-list">
+                  <article class="route-row" data-route="yunqi" role="button" tabindex="0">
+                    <div class="route-row-media"><img src="assets/forest-deep.jpg" alt="云栖竹径"><span class="route-match">96%</span></div>
+                    <div class="route-row-copy">
+                      <div class="route-row-top"><span class="tag">L2 轻量</span><span class="route-dist">6.8 km</span></div>
+                      <h4>云栖竹径</h4>
+                      <p>竹林石阶 · 0 处台阶 · 最大坡度 12°</p>
+                      <div class="route-row-bottom"><span><svg class="icon"><use href="#i-clock"/></svg>2h 20m</span><span><svg class="icon"><use href="#i-bolt"/></svg>换电 1 次</span></div>
+                    </div>
+                    <svg class="icon row-arrow"><use href="#i-chevron"/></svg>
+                  </article>
+                  <article class="route-row" data-route="jiuxi" role="button" tabindex="0">
+                    <div class="route-row-media"><img src="assets/forest-light.jpg" alt="九溪十八涧"><span class="route-match">91%</span></div>
+                    <div class="route-row-copy">
+                      <div class="route-row-top"><span class="tag">L1 轻松</span><span class="route-dist">4.2 km</span></div>
+                      <h4>九溪十八涧</h4>
+                      <p>林间土路 · 轮椅可达 · 最大坡度 6°</p>
+                      <div class="route-row-bottom"><span><svg class="icon"><use href="#i-clock"/></svg>1h 30m</span><span><svg class="icon"><use href="#i-leaf"/></svg>全程遮阴</span></div>
+                    </div>
+                    <svg class="icon row-arrow"><use href="#i-chevron"/></svg>
+                  </article>
+                  <article class="route-row" data-route="shili" role="button" tabindex="0">
+                    <div class="route-row-media"><img src="assets/hiker-view.jpg" alt="十里琅珰"><span class="route-match orange">84%</span></div>
+                    <div class="route-row-copy">
+                      <div class="route-row-top"><span class="tag tag-orange">L3 挑战</span><span class="route-dist">8.6 km</span></div>
+                      <h4>十里琅珰</h4>
+                      <p>山脊碎石 · 2 段陡坡 · 最大坡度 16°</p>
+                      <div class="route-row-bottom"><span><svg class="icon"><use href="#i-clock"/></svg>3h 40m</span><span><svg class="icon"><use href="#i-bolt"/></svg>换电 2 次</span></div>
+                    </div>
+                    <svg class="icon row-arrow"><use href="#i-chevron"/></svg>
+                  </article>
+                </div>
+
+                <div class="risk-note">
+                  <div class="risk-note-icon"><svg class="icon"><use href="#i-info"/></svg></div>
+                  <div><strong>风险分级，不只说“能不能走”</strong><p>L1 轻松 / L2 轻量 / L3 挑战，每一级都对应撤退路线、换电点与强制休息节点。</p></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- GEAR -->
+            <section class="page page-gear" data-page="gear">
+              <div class="page-scroll">
+                <header class="page-head">
+                  <div><p class="eyebrow">RENTAL · SERVICED</p><h1>装备库</h1></div>
+                  <button class="icon-btn" id="gearHelp" aria-label="租赁说明"><svg class="icon"><use href="#i-info"/></svg></button>
+                </header>
+                <p class="lede">不必拥有，也能上山。消毒、维保、换电，我们全包。</p>
+
+                <article class="gear-hero" data-gear="aster" role="button" tabindex="0">
+                  <div class="gear-hero-glow"></div>
+                  <img class="gear-hero-art" src="assets/exo-hero.svg" alt="Aster H3 外骨骼结构示意图">
+                  <div class="gear-hero-top">
+                    <span class="glass-pill"><i class="pulse-dot"></i> 为你匹配 98%</span>
+                    <button class="glass-round js-gear-save" aria-label="收藏 Aster H3"><svg class="icon"><use href="#i-bookmark"/></svg></button>
+                  </div>
+                  <div class="gear-hero-copy">
+                    <p class="eyebrow">FLAGSHIP · HIP ASSIST</p>
+                    <h2>Aster <span>H3</span></h2>
+                    <p>髋关节助力外骨骼 · 续航 18 km</p>
+                    <div class="gear-hero-foot">
+                      <div class="gear-price"><strong>¥168</strong><span>/ 日</span></div>
+                      <span class="gear-cta">查看详情 <svg class="icon"><use href="#i-arrow-right"/></svg></span>
+                    </div>
+                  </div>
+                </article>
+
+                <div class="chip-row" id="gearChips">
+                  <button class="chip is-on">全部</button>
+                  <button class="chip">外骨骼</button>
+                  <button class="chip">智能义肢</button>
+                  <button class="chip">越野轮椅</button>
+                  <button class="chip">露营</button>
+                </div>
+
+                <div class="section-head">
+                  <div><p class="eyebrow">ALL GEAR</p><h3>按需挑选</h3></div>
+                  <span class="sorted">12 件可租</span>
+                </div>
+
+                <div class="gear-grid">
+                  <article class="gear-card" data-gear="flow" role="button" tabindex="0">
+                    <div class="gear-card-art art-mint"><img src="assets/prosthetic.svg" alt="FlowFoot 智能义肢"><span class="gear-mini-badge">95%</span></div>
+                    <div class="gear-card-copy"><div class="gear-card-line"><h4>FlowFoot 2</h4><span class="tag">义肢</span></div><p>碳纤储能 · 全地形</p><div class="gear-card-price"><strong>¥98</strong><span>/日</span><i>4.9</i></div></div>
+                  </article>
+                  <article class="gear-card" data-gear="rover" role="button" tabindex="0">
+                    <div class="gear-card-art art-sand"><img src="assets/rover.svg" alt="TrailRover 越野轮椅"><span class="gear-mini-badge">92%</span></div>
+                    <div class="gear-card-copy"><div class="gear-card-line"><h4>TrailRover</h4><span class="tag">轮椅</span></div><p>履带越障 · 可折叠</p><div class="gear-card-price"><strong>¥128</strong><span>/日</span><i>4.8</i></div></div>
+                  </article>
+                  <article class="gear-card" data-gear="camp" role="button" tabindex="0">
+                    <div class="gear-card-art"><img src="assets/camp-tent.jpg" alt="高山营地套装"><span class="gear-mini-badge">轻量</span></div>
+                    <div class="gear-card-copy"><div class="gear-card-line"><h4>高山营地</h4><span class="tag">套装</span></div><p>帐篷 · 睡垫 · 营地灯</p><div class="gear-card-price"><strong>¥89</strong><span>/日</span><i>4.7</i></div></div>
+                  </article>
+                  <article class="gear-card" data-gear="grip" role="button" tabindex="0">
+                    <div class="gear-card-art art-mint"><img src="assets/grip.svg" alt="GripOne 智能仿生手"><span class="gear-mini-badge">96%</span></div>
+                    <div class="gear-card-copy"><div class="gear-card-line"><h4>GripOne</h4><span class="tag">仿生手</span></div><p>8 种抓握 · 攀岩适配</p><div class="gear-card-price"><strong>¥128</strong><span>/日</span><i>4.8</i></div></div>
+                  </article>
+                </div>
+
+                <div class="service-strip">
+                  <div><svg class="icon"><use href="#i-shield"/></svg><span>医用级消毒</span></div>
+                  <div><svg class="icon"><use href="#i-bolt"/></svg><span>满电交付</span></div>
+                  <div><svg class="icon"><use href="#i-phone"/></svg><span>山野维保</span></div>
+                </div>
+
+                <div class="rent-flow">
+                  <p class="eyebrow">HOW IT WORKS</p>
+                  <h3>从选装备，到上山。</h3>
+                  <ol>
+                    <li><span>01</span><div><strong>完成适配测试</strong><p>身体情况、目标与经验，3 分钟。</p></div></li>
+                    <li><span>02</span><div><strong>装备送到起点</strong><p>可选民宿、地铁站或山脚驿站。</p></div></li>
+                    <li><span>03</span><div><strong>路线同步到设备</strong><p>坡度、换电点与撤退线自动写入。</p></div></li>
+                  </ol>
+                </div>
+              </div>
+            </section>
+
+            <!-- TRIP -->
+            <section class="page page-trip" data-page="trip">
+              <div class="page-scroll">
+                <header class="page-head">
+                  <div><p class="eyebrow">YOUR WEEKEND</p><h1>我的行程</h1></div>
+                  <button class="icon-btn" id="tripCalendar" aria-label="行程日历"><svg class="icon"><use href="#i-calendar"/></svg></button>
+                </header>
+                <p class="lede">山野已经留位，剩下的交给你。</p>
+
+                <article class="trip-card" id="tripCard">
+                  <div class="trip-media"><img src="assets/forest-deep.jpg" alt="云栖竹径"><div class="trip-date"><strong>07</strong><span>NOV</span></div></div>
+                  <div class="trip-copy">
+                    <div class="trip-copy-top"><span class="tag tag-lime">已确认</span><span class="trip-weather"><svg class="icon"><use href="#i-sun"/></svg>18° 晴</span></div>
+                    <h2 id="tripTitle">云栖竹径 · 无障碍环线</h2>
+                    <p id="tripMeta">11月7日 周六 · 08:30 起点集合</p>
+                    <div class="trip-equip"><span class="equip-icon"><svg class="icon"><use href="#i-exo"/></svg></span><div><strong id="tripGear">Aster H3 外骨骼</strong><span>已消毒 · 满电 · 07:50 送达</span></div><span class="trip-code">#PALA-1107</span></div>
+                  </div>
+                </article>
+
+                <div class="section-head">
+                  <div><p class="eyebrow">PRE-FLIGHT</p><h3>出发前检查</h3></div>
+                  <span class="sorted" id="checkCount">4 / 6</span>
+                </div>
+                <div class="checklist" id="checklist">
+                  <button class="check-item is-done"><span class="check-box"><svg class="icon"><use href="#i-check"/></svg></span><div><strong>完成路线适配</strong><span>云栖竹径 · 96%</span></div></button>
+                  <button class="check-item is-done"><span class="check-box"><svg class="icon"><use href="#i-check"/></svg></span><div><strong>确认装备租期</strong><span id="checkRentDate">11/07 - 11/08 · 2 天</span></div></button>
+                  <button class="check-item is-done"><span class="check-box"><svg class="icon"><use href="#i-check"/></svg></span><div><strong>绑定紧急联系人</strong><span>3 位 · 已开启位置共享</span></div></button>
+                  <button class="check-item is-done"><span class="check-box"><svg class="icon"><use href="#i-check"/></svg></span><div><strong>下载离线地图</strong><span>西湖群山 · 24.6 MB</span></div></button>
+                  <button class="check-item"><span class="check-box"><svg class="icon"><use href="#i-check"/></svg></span><div><strong>检查护具与鞋</strong><span>踝部支撑 · 防滑鞋底</span></div></button>
+                  <button class="check-item"><span class="check-box"><svg class="icon"><use href="#i-check"/></svg></span><div><strong>告知同行人集合点</strong><span>云栖竹径北门</span></div></button>
+                </div>
+
+                <div class="guard-card">
+                  <div class="guard-head"><div class="guard-pulse"><span></span></div><div><p class="eyebrow">SOLO GUARDIAN</p><h3>独行守护</h3></div><span class="live-chip">已开启</span></div>
+                  <p class="guard-desc">每 5 分钟同步位置；设备电量低于 20% 时，自动提醒下撤并通知联系人。</p>
+                  <div class="guard-contacts">
+                    <span class="contact-avatar">妈</span><span class="contact-avatar">陈</span><span class="contact-avatar">站</span>
+                    <span class="guard-contact-copy"><strong>妈妈 · 陈默</strong> + 就近救援站</span>
+                    <button class="text-btn" id="manageContacts">管理</button>
+                  </div>
+                  <div class="guard-device"><svg class="icon"><use href="#i-battery"/></svg><span>外骨骼电量</span><div class="battery-bar"><i style="width:82%"></i></div><strong>82%</strong></div>
+                </div>
+
+                <div class="section-head"><div><p class="eyebrow">MEMORIES</p><h3>走过的山</h3></div><span class="sorted">2026</span></div>
+                <div class="memory-row">
+                  <div class="memory-stat"><strong>12</strong><span>次出行</span></div>
+                  <div class="memory-stat"><strong>46.8</strong><span>公里</span></div>
+                  <div class="memory-stat"><strong>3</strong><span>座山</span></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- PROFILE -->
+            <section class="page page-profile" data-page="profile">
+              <div class="page-scroll">
+                <header class="page-head">
+                  <div><p class="eyebrow">YOUR ACCOUNT</p><h1>我的</h1></div>
+                  <button class="icon-btn" id="profileSettings" aria-label="设置"><svg class="icon"><use href="#i-sliders"/></svg></button>
+                </header>
+
+                <div class="profile-card">
+                  <div class="profile-avatar"><img src="assets/avatar.jpg" alt="林澄"><span class="profile-level">Lv.3</span></div>
+                  <div class="profile-copy"><h2>林澄</h2><p>T10 脊髓损伤 · 康复第 2 年</p><span class="profile-tag"><svg class="icon"><use href="#i-leaf"/></svg> 山野探索者</span></div>
+                  <button class="icon-btn" aria-label="编辑资料"><svg class="icon"><use href="#i-arrow-up-right"/></svg></button>
+                </div>
+
+                <div class="profile-stats">
+                  <div><strong>96<small>%</small></strong><span>平均适配度</span></div>
+                  <div><strong>12</strong><span>次独立出行</span></div>
+                  <div><strong>46.8</strong><span>公里</span></div>
+                </div>
+
+                <article class="fit-profile">
+                  <div class="fit-profile-head"><div><p class="eyebrow">BODY × GEAR</p><h3>我的适配档案</h3></div><button class="text-btn" id="refitBtn">重新评估</button></div>
+                  <div class="fit-profile-main">
+                    <div class="fit-ring"><span>96<small>%</small></span></div>
+                    <div class="fit-profile-info"><strong>Aster H3 · M 码</strong><p>髋关节助力 · 续航套餐 18 km</p><span class="tag tag-lime">适配良好</span></div>
+                  </div>
+                  <div class="fit-bars">
+                    <div><span>下肢支撑</span><div class="mini-bar"><i style="width:88%"></i></div><strong>88</strong></div>
+                    <div><span>续航匹配</span><div class="mini-bar"><i style="width:94%"></i></div><strong>94</strong></div>
+                    <div><span>坡度能力</span><div class="mini-bar"><i style="width:76%"></i></div><strong>76</strong></div>
+                  </div>
+                </article>
+
+                <div class="menu-card">
+                  <button class="menu-row" id="profileServices"><span class="menu-icon"><svg class="icon"><use href="#i-grid"/></svg></span><div><strong>服务图鉴</strong><span>视障 · 听障 · 上肢 · 下肢 · 护理型</span></div><svg class="icon menu-arrow"><use href="#i-chevron"/></svg></button>
+                  <button class="menu-row" data-toast="装备订单已打开"><span class="menu-icon"><svg class="icon"><use href="#i-exo"/></svg></span><div><strong>装备订单</strong><span>1 个进行中</span></div><svg class="icon menu-arrow"><use href="#i-chevron"/></svg></button>
+                  <button class="menu-row" data-toast="紧急联系人管理已打开"><span class="menu-icon"><svg class="icon"><use href="#i-shield"/></svg></span><div><strong>紧急联系人</strong><span>3 位 · 已开启共享</span></div><svg class="icon menu-arrow"><use href="#i-chevron"/></svg></button>
+                  <button class="menu-row" data-toast="无障碍偏好已打开"><span class="menu-icon"><svg class="icon"><use href="#i-sliders"/></svg></span><div><strong>无障碍偏好</strong><span>大字 · 高对比 · 语音播报</span></div><svg class="icon menu-arrow"><use href="#i-chevron"/></svg></button>
+                  <button class="menu-row" data-toast="电子发票已打开"><span class="menu-icon"><svg class="icon"><use href="#i-calendar"/></svg></span><div><strong>电子发票</strong><span>查看与开具</span></div><svg class="icon menu-arrow"><use href="#i-chevron"/></svg></button>
+                </div>
+
+                <div class="community-card">
+                  <div><p class="eyebrow">PALA COMMUNITY</p><h3>一个人出发，<br>一群人抵达。</h3><p>加入本周六的 12 人山野小队，终点有热茶。</p><span class="banner-link">看看同行者 <svg class="icon"><use href="#i-arrow-right"/></svg></span></div>
+                  <div class="community-avatars"><span>周</span><span>陈</span><span>李</span><span>+9</span></div>
+                </div>
+
+                <p class="profile-footnote">爬了么 PALA · 让山野成为每个人的选项</p>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <nav class="tabbar" id="tabbar" role="tablist" aria-label="主导航">
+          <button class="tab-item is-active" data-tab="0" role="tab" aria-selected="true"><svg class="icon"><use href="#i-mountain"/></svg><span>山野</span></button>
+          <button class="tab-item" data-tab="1" role="tab" aria-selected="false"><svg class="icon"><use href="#i-route"/></svg><span>路线</span></button>
+          <button class="tab-item" data-tab="2" role="tab" aria-selected="false"><svg class="icon"><use href="#i-exo"/></svg><span>装备</span></button>
+          <button class="tab-item" data-tab="3" role="tab" aria-selected="false"><svg class="icon"><use href="#i-calendar"/></svg><span>行程</span></button>
+          <button class="tab-item" data-tab="4" role="tab" aria-selected="false"><svg class="icon"><use href="#i-user"/></svg><span>我的</span></button>
+        </nav>
+
+        <!-- SEARCH -->
+        <div class="overlay search-overlay" id="searchOverlay" aria-hidden="true">
+          <div class="search-top">
+            <button class="icon-btn overlay-close" data-close="searchOverlay" aria-label="关闭搜索"><svg class="icon"><use href="#i-arrow-left"/></svg></button>
+            <label class="search-field"><svg class="icon"><use href="#i-search"/></svg><input type="search" id="searchInput" placeholder="搜索路线、山峰或辅具" autocomplete="off"></label>
+          </div>
+          <div class="search-body">
+            <p class="eyebrow">最近搜索</p>
+            <div class="chip-row"><button class="chip">云栖竹径</button><button class="chip">外骨骼</button><button class="chip">九溪</button></div>
+            <p class="eyebrow search-recommend">推荐路线</p>
+            <div class="search-results" id="searchResults">
+              <button class="search-result" data-route="yunqi"><img src="assets/forest-deep.jpg" alt=""><span><strong>云栖竹径</strong><small>6.8 km · L2 轻量 · 96% 适配</small></span><svg class="icon"><use href="#i-chevron"/></svg></button>
+              <button class="search-result" data-route="jiuxi"><img src="assets/forest-light.jpg" alt=""><span><strong>九溪十八涧</strong><small>4.2 km · L1 轻松 · 91% 适配</small></span><svg class="icon"><use href="#i-chevron"/></svg></button>
+              <button class="search-result" data-route="shili"><img src="assets/hiker-view.jpg" alt=""><span><strong>十里琅珰</strong><small>8.6 km · L3 挑战 · 84% 适配</small></span><svg class="icon"><use href="#i-chevron"/></svg></button>
+              <button class="search-result" data-gear="aster"><img src="assets/exo-hero.svg" alt=""><span><strong>Aster H3 外骨骼</strong><small>髋关节助力 · ¥168/日 · 98% 适配</small></span><svg class="icon"><use href="#i-chevron"/></svg></button>
+              <button class="search-result" data-gear="flow"><img src="assets/prosthetic.svg" alt=""><span><strong>FlowFoot 2 智能义肢</strong><small>碳纤储能 · ¥98/日 · 95% 适配</small></span><svg class="icon"><use href="#i-chevron"/></svg></button>
+              <button class="search-result" data-gear="rover"><img src="assets/rover.svg" alt=""><span><strong>TrailRover X 越野轮椅</strong><small>履带越障 · ¥128/日 · 92% 适配</small></span><svg class="icon"><use href="#i-chevron"/></svg></button>
+              <button class="search-result" data-gear="grip"><img src="assets/grip.svg" alt=""><span><strong>GripOne 智能仿生手</strong><small>8 种抓握 · ¥128/日 · 96% 适配</small></span><svg class="icon"><use href="#i-chevron"/></svg></button>
+            </div>
+            <div class="search-empty" id="searchEmpty"><svg class="icon"><use href="#i-search"/></svg><p>没有找到这条路。<br>试试「云栖」或「外骨骼」。</p></div>
+          </div>
+        </div>
+
+        <!-- SERVICE MAP -->
+        <div class="overlay services-overlay" id="servicesOverlay" aria-hidden="true">
+          <div class="services-top">
+            <button class="glass-round" data-close="servicesOverlay" aria-label="返回"><svg class="icon"><use href="#i-arrow-left"/></svg></button>
+            <div class="services-top-copy"><p class="eyebrow">SERVICE MAP</p><strong>服务图鉴</strong></div>
+            <span class="service-count">5 类人群</span>
+          </div>
+          <div class="services-scroll" id="servicesScroll">
+            <div class="service-intro">
+              <p class="eyebrow">ONE MOUNTAIN · FIVE WAYS</p>
+              <h2>不同身体，<br>不同走法。</h2>
+              <p>不是把同一套服务卖五次，而是把同一条路，为你重新设计五次。</p>
+            </div>
+
+            <div class="service-tabs" id="serviceTabs" role="tablist" aria-label="按人群查看服务">
+              <button class="service-tab is-on" data-service="vision" role="tab" aria-selected="true"><span class="service-tab-no">01</span><svg class="icon"><use href="#i-eye"/></svg><strong>视障</strong><small>听见山</small></button>
+              <button class="service-tab" data-service="hearing" role="tab" aria-selected="false"><span class="service-tab-no">02</span><svg class="icon"><use href="#i-ear"/></svg><strong>听障</strong><small>看见风</small></button>
+              <button class="service-tab" data-service="upper" role="tab" aria-selected="false"><span class="service-tab-no">03</span><svg class="icon"><use href="#i-hand"/></svg><strong>上肢缺失</strong><small>抓得住</small></button>
+              <button class="service-tab" data-service="lower" role="tab" aria-selected="false"><span class="service-tab-no">04</span><svg class="icon"><use href="#i-leg"/></svg><strong>下肢缺失</strong><small>走得远</small></button>
+              <button class="service-tab" data-service="care" role="tab" aria-selected="false"><span class="service-tab-no">05</span><svg class="icon"><use href="#i-heart"/></svg><strong>护理型</strong><small>有人兜底</small></button>
+            </div>
+
+            <div class="service-panels" id="servicePanels">
+              <section class="service-panel is-active" data-panel="vision" role="tabpanel">
+                <div class="service-visual">
+                  <img src="assets/forest-light.jpg" alt="林间无障碍步道">
+                  <div class="service-visual-shade"></div>
+                  <div class="service-visual-copy">
+                    <p class="eyebrow">01 · LOW VISION</p>
+                    <h2>把山，<br>讲给你听。</h2>
+                    <p>不看地图，也能知道前方三米有什么。坡度、台阶、岔路与危险点，被拆成可以朗读的段落。</p>
+                  </div>
+                  <div class="service-visual-tags"><span>语音路线</span><span>振动转向</span><span>1:1 陪走</span></div>
+                </div>
+                <div class="service-fit-line"><span>适合</span><p>低视力、全盲、夜盲与读屏用户</p></div>
+                <div class="service-section-head"><div><p class="eyebrow">WHAT WE DO</p><h3>我们提供</h3></div><span>4 项</span></div>
+                <div class="service-list">
+                  <div class="service-item"><span class="service-icon lime"><svg class="icon"><use href="#i-headphones"/></svg></span><div><strong>语音路线包</strong><p>坡度、岔路、危险点全部可朗读，支持离线与读屏。</p></div><span class="service-price">¥19.9<small>/条</small></span></div>
+                  <div class="service-item"><span class="service-icon"><svg class="icon"><use href="#i-users"/></svg></span><div><strong>陪走 / 陪跑匹配</strong><p>持证陪走员 1:1，陪走绳、节奏提示与现场描述。</p></div><span class="service-price">¥120<small>/时</small></span></div>
+                  <div class="service-item"><span class="service-icon"><svg class="icon"><use href="#i-navigation"/></svg></span><div><strong>触觉偏航提醒</strong><p>左右转用不同振动节拍，偏航 5 米内提醒。</p></div><span class="service-price">含在包内</span></div>
+                  <div class="service-item"><span class="service-icon"><svg class="icon"><use href="#i-pin"/></svg></span><div><strong>目的地口述档案</strong><p>从车站到卫生间、从入口到观景台，提前听一遍。</p></div><span class="service-price">¥9.9<small>/份</small></span></div>
+                </div>
+                <div class="service-route">
+                  <div class="service-route-media"><img src="assets/forest-light.jpg" alt="九溪十八涧"><span>96%</span></div>
+                  <div class="service-route-copy"><p class="eyebrow">RECOMMENDED ROUTE</p><strong>九溪十八涧 · 语音陪走线</strong><span>4.2 km · 半日 · 1:1 陪走 · 全程遮阴</span></div>
+                  <svg class="icon"><use href="#i-chevron"/></svg>
+                </div>
+                <div class="service-bundle">
+                  <div class="service-bundle-top"><span>半日组合</span><strong>¥399<small>/人</small></strong></div>
+                  <div class="service-bundle-tags"><span>语音路书</span><span>陪走员</span><span>意外险</span></div>
+                  <button class="primary-btn" data-service-action="fit" data-condition="vision">用这套方案开始适配 <svg class="icon"><use href="#i-arrow-right"/></svg></button>
+                  <p>第一次独立出门，建议从半日平缓线开始；可拆开单订。</p>
+                </div>
+                <div class="service-promise"><svg class="icon"><use href="#i-headphones"/></svg><p>你负责听风，我们负责把路说清楚。</p></div>
+              </section>
+
+              <section class="service-panel" data-panel="hearing" role="tabpanel">
+                <div class="service-visual">
+                  <img src="assets/hero-hikers.jpg" alt="山脊上的徒步队伍">
+                  <div class="service-visual-shade"></div>
+                  <div class="service-visual-copy">
+                    <p class="eyebrow">02 · DEAF / HARD OF HEARING</p>
+                    <h2>让提醒，<br>被看见。</h2>
+                    <p>风声盖过警报也没关系。天气、集合、队友与设备状态，都同时变成字幕、闪光和振动。</p>
+                  </div>
+                  <div class="service-visual-tags"><span>AI 字幕</span><span>闪光振动</span><span>手语领队</span></div>
+                </div>
+                <div class="service-fit-line"><span>适合</span><p>听障、人工耳蜗、重度听损与手语使用者</p></div>
+                <div class="service-section-head"><div><p class="eyebrow">WHAT WE DO</p><h3>我们提供</h3></div><span>4 项</span></div>
+                <div class="service-list">
+                  <div class="service-item"><span class="service-icon lime"><svg class="icon"><use href="#i-info"/></svg></span><div><strong>AI 字幕路书</strong><p>路线讲解、课程与行前说明全部配字幕，重点段配手语。</p></div><span class="service-price">¥29.9<small>/条</small></span></div>
+                  <div class="service-item"><span class="service-icon"><svg class="icon"><use href="#i-bell"/></svg></span><div><strong>振动 + 闪光提醒</strong><p>天气突变、集合时间、设备低电，统一转为振动与屏幕警报。</p></div><span class="service-price">¥39<small>/次</small></span></div>
+                  <div class="service-item"><span class="service-icon"><svg class="icon"><use href="#i-users"/></svg></span><div><strong>手语领队 / 文字组队</strong><p>手语领队带队，队内默认文字沟通，集合点图片确认。</p></div><span class="service-price">¥150<small>/次</small></span></div>
+                  <div class="service-item"><span class="service-icon"><svg class="icon"><use href="#i-sos"/></svg></span><div><strong>振动 SOS</strong><p>长按求救后以振动节拍确认，位置同步给联系人与救援站。</p></div><span class="service-price">含在服务内</span></div>
+                </div>
+                <div class="service-route">
+                  <div class="service-route-media"><img src="assets/forest-deep.jpg" alt="云栖竹径"><span>93%</span></div>
+                  <div class="service-route-copy"><p class="eyebrow">RECOMMENDED ROUTE</p><strong>云栖竹径 · 字幕组队线</strong><span>6.8 km · 2h 20m · 手语领队 · 换电 1 次</span></div>
+                  <svg class="icon"><use href="#i-chevron"/></svg>
+                </div>
+                <div class="service-bundle">
+                  <div class="service-bundle-top"><span>周末组队</span><strong>¥299<small>/人</small></strong></div>
+                  <div class="service-bundle-tags"><span>字幕路书</span><span>手语领队</span><span>意外险</span></div>
+                  <button class="primary-btn" data-service-action="fit" data-condition="hearing">用这套方案开始适配 <svg class="icon"><use href="#i-arrow-right"/></svg></button>
+                  <p>不需要一直盯着手机，也不会错过集合和天气变化。</p>
+                </div>
+                <div class="service-promise"><svg class="icon"><use href="#i-users"/></svg><p>听不见风，也能看见队友在等你。</p></div>
+              </section>
+
+              <section class="service-panel" data-panel="upper" role="tabpanel">
+                <div class="service-visual">
+                  <img src="assets/climbing.jpg" alt="户外攀岩者在岩壁上">
+                  <div class="service-visual-shade"></div>
+                  <div class="service-visual-copy">
+                    <p class="eyebrow">03 · UPPER LIMB</p>
+                    <h2>把抓握，<br>重新设计。</h2>
+                    <p>岩点不会因为少一只手就变近。但装备、动作与保护方式，可以为你重做一套。</p>
+                  </div>
+                  <div class="service-visual-tags"><span>仿生手适配</span><span>单手动作</span><span>保护员培训</span></div>
+                </div>
+                <div class="service-fit-line"><span>适合</span><p>上肢截肢、先天发育差异、抓握障碍与颈髓损伤</p></div>
+                <div class="service-section-head"><div><p class="eyebrow">WHAT WE DO</p><h3>我们提供</h3></div><span>4 项</span></div>
+                <div class="service-list">
+                  <div class="service-item"><span class="service-icon lime"><svg class="icon"><use href="#i-hand"/></svg></span><div><strong>GripOne 仿生手适配租赁</strong><p>按攀岩、登山杖、绳索与日常握持切换抓握模式。</p></div><span class="service-price">¥128<small>/日</small></span></div>
+                  <div class="service-item"><span class="service-icon"><svg class="icon"><use href="#i-mountain"/></svg></span><div><strong>上肢专项课</strong><p>单手重心、岩点选择与脱落姿态，1:1 教练。</p></div><span class="service-price">¥299<small>/节</small></span></div>
+                  <div class="service-item"><span class="service-icon"><svg class="icon"><use href="#i-shield"/></svg></span><div><strong>保护员适配培训</strong><p>绳结、制动与保护站位重新设计，同行者也能学。</p></div><span class="service-price">¥199<small>/次</small></span></div>
+                  <div class="service-item"><span class="service-icon"><svg class="icon"><use href="#i-search"/></svg></span><div><strong>适配装备库</strong><p>哪些岩场、路线与器械适合上肢障碍，直接筛。</p></div><span class="service-price">免费</span></div>
+                </div>
+                <div class="service-route">
+                  <div class="service-route-media"><img src="assets/climbing.jpg" alt="阳朔月亮山岩场"><span>88%</span></div>
+                  <div class="service-route-copy"><p class="eyebrow">RECOMMENDED ROUTE</p><strong>阳朔 · 月亮山岩场</strong><span>5.10a 适配线 · 1:1 保护 · 完攀 44s</span></div>
+                  <svg class="icon"><use href="#i-chevron"/></svg>
+                </div>
+                <div class="service-bundle">
+                  <div class="service-bundle-top"><span>装备 + 课程 + 保护</span><strong>¥599<small>/人</small></strong></div>
+                  <div class="service-bundle-tags"><span>仿生手</span><span>专项课</span><span>保护员</span></div>
+                  <button class="primary-btn" data-service-action="fit" data-condition="upper">用这套方案开始适配 <svg class="icon"><use href="#i-arrow-right"/></svg></button>
+                  <p>装备是入口，动作和保护才是完成线路的关键。</p>
+                </div>
+                <div class="service-promise"><svg class="icon"><use href="#i-hand"/></svg><p>不是迁就一只手的动作，是重写一整套动作。</p></div>
+              </section>
+
+              <section class="service-panel" data-panel="lower" role="tabpanel">
+                <div class="service-visual">
+                  <img src="assets/hiker-view.jpg" alt="山脊上的徒步者">
+                  <div class="service-visual-shade"></div>
+                  <div class="service-visual-copy">
+                    <p class="eyebrow">04 · LOWER LIMB</p>
+                    <h2>让每一步，<br>都算数。</h2>
+                    <p>从运动假肢到外骨骼，再把坡度、台阶与换电点写进路线。不是“能不能走”，而是“怎么走得更远”。</p>
+                  </div>
+                  <div class="service-visual-tags"><span>装备租赁</span><span>步态适配</span><span>电量规划</span></div>
+                </div>
+                <div class="service-fit-line"><span>适合</span><p>下肢截肢、脊髓损伤、偏瘫与肌无力</p></div>
+                <div class="service-section-head"><div><p class="eyebrow">WHAT WE DO</p><h3>我们提供</h3></div><span>4 项</span></div>
+                <div class="service-list">
+                  <div class="service-item"><span class="service-icon lime"><svg class="icon"><use href="#i-exo"/></svg></span><div><strong>运动假肢 / 外骨骼租赁</strong><p>满电交付、尺寸调试、备用电池，按路线耗电配续航。</p></div><span class="service-price">¥98–168<small>/日</small></span></div>
+                  <div class="service-item"><span class="service-icon"><svg class="icon"><use href="#i-walk"/></svg></span><div><strong>步态评估与适配</strong><p>康复师看步态、坡度与负重，给出装备参数和训练建议。</p></div><span class="service-price">¥99<small>/次</small></span></div>
+                  <div class="service-item"><span class="service-icon"><svg class="icon"><use href="#i-route"/></svg></span><div><strong>无障碍路线库</strong><p>连续坡度、台阶、碎石段、换电点与撤退线，一图看清。</p></div><span class="service-price">¥9.9<small>/条</small></span></div>
+                  <div class="service-item"><span class="service-icon"><svg class="icon"><use href="#i-users"/></svg></span><div><strong>陪走 / 接驳</strong><p>山脚接驳、装备转运、紧急下撤；需要时再叫。</p></div><span class="service-price">¥120<small>/时</small></span></div>
+                </div>
+                <div class="service-route">
+                  <div class="service-route-media"><img src="assets/forest-deep.jpg" alt="云栖竹径"><span>96%</span></div>
+                  <div class="service-route-copy"><p class="eyebrow">RECOMMENDED ROUTE</p><strong>云栖竹径 · 外骨骼环线</strong><span>6.8 km · 2h 20m · 换电 1 次 · 0 处台阶</span></div>
+                  <svg class="icon"><use href="#i-chevron"/></svg>
+                </div>
+                <div class="service-bundle">
+                  <div class="service-bundle-top"><span>装备 + 路线</span><strong>¥399<small>/人</small></strong></div>
+                  <div class="service-bundle-tags"><span>外骨骼</span><span>路线包</span><span>意外险</span></div>
+                  <button class="primary-btn" data-service-action="fit" data-condition="lower">用这套方案开始适配 <svg class="icon"><use href="#i-arrow-right"/></svg></button>
+                  <p>不想被照顾，也不想逞强：装备与路线都算清楚。</p>
+                </div>
+                <div class="service-promise"><svg class="icon"><use href="#i-leg"/></svg><p>不是替你走，是把路修到你能走。</p></div>
+              </section>
+
+              <section class="service-panel" data-panel="care" role="tabpanel">
+                <div class="service-visual">
+                  <img src="assets/community.jpg" alt="轮椅使用者与同行者在雪山下">
+                  <div class="service-visual-shade"></div>
+                  <div class="service-visual-copy">
+                    <p class="eyebrow">05 · CARE &amp; COMPANION</p>
+                    <h2>一个人出门，<br>两个人安心。</h2>
+                    <p>服务不只给本人，也给身边的家人、护工与机构。路线、责任和救援，第一次被写在同一张清单上。</p>
+                  </div>
+                  <div class="service-visual-tags"><span>双端守护</span><span>陪护清单</span><span>机构后台</span></div>
+                </div>
+                <div class="service-fit-line"><span>适合</span><p>重度肢体、多重障碍、术后恢复，以及需要家人或护工陪同的出行者</p></div>
+                <div class="service-section-head"><div><p class="eyebrow">WHAT WE DO</p><h3>我们提供</h3></div><span>4 项</span></div>
+                <div class="service-list">
+                  <div class="service-item"><span class="service-icon lime"><svg class="icon"><use href="#i-users"/></svg></span><div><strong>本人端 + 护理端</strong><p>本人看路线与设备，护理者看位置、电量、用药与集合点。</p></div><span class="service-price">¥19.9<small>/月</small></span></div>
+                  <div class="service-item"><span class="service-icon"><svg class="icon"><use href="#i-check"/></svg></span><div><strong>陪护任务清单</strong><p>从起床、转运、入园到下撤，每步有负责人、时间与备选。</p></div><span class="service-price">¥39<small>/次</small></span></div>
+                  <div class="service-item"><span class="service-icon"><svg class="icon"><use href="#i-pin"/></svg></span><div><strong>无障碍目的地档案</strong><p>坡道、电梯、无障碍卫生间、摆渡车、最近医院，一次查清。</p></div><span class="service-price">¥19.9<small>/份</small></span></div>
+                  <div class="service-item"><span class="service-icon"><svg class="icon"><use href="#i-phone"/></svg></span><div><strong>家庭 / 机构定制</strong><p>护理培训、风险评估、保险与救援联动，支持批量采购。</p></div><span class="service-price">¥1,200<small>起</small></span></div>
+                </div>
+                <div class="service-route">
+                  <div class="service-route-media"><img src="assets/forest-light.jpg" alt="九溪十八涧"><span>94%</span></div>
+                  <div class="service-route-copy"><p class="eyebrow">RECOMMENDED ROUTE</p><strong>九溪十八涧 · 平缓陪护线</strong><span>4.2 km · 1h 30m · 2 人同行 · 全程遮阴</span></div>
+                  <svg class="icon"><use href="#i-chevron"/></svg>
+                </div>
+                <div class="service-bundle">
+                  <div class="service-bundle-top"><span>本人 + 1 位护理者</span><strong>¥599<small>/2人</small></strong></div>
+                  <div class="service-bundle-tags"><span>双端守护</span><span>陪护清单</span><span>意外险</span></div>
+                  <button class="primary-btn" data-service-action="fit" data-condition="care">用这套方案开始适配 <svg class="icon"><use href="#i-arrow-right"/></svg></button>
+                  <p>把“我来扛”，变成“我们一起有预案”。</p>
+                </div>
+                <div class="service-promise"><svg class="icon"><use href="#i-heart"/></svg><p>照护不是一个人的全力，是一群人的接力。</p></div>
+              </section>
+            </div>
+
+            <div class="service-standard">
+              <div class="service-standard-head"><p class="eyebrow">EVERY SERVICE INCLUDES</p><h3>所有服务，都包含这四件事。</h3></div>
+              <div class="service-standard-grid"><span><svg class="icon"><use href="#i-route"/></svg>实测路线</span><span><svg class="icon"><use href="#i-sliders"/></svg>适配方案</span><span><svg class="icon"><use href="#i-shield"/></svg>意外保险</span><span><svg class="icon"><use href="#i-sos"/></svg>SOS 与下撤</span></div>
+              <p class="service-standard-note">价格为首版参考，实际以城市、路线与服务组合为准。所有身体信息仅用于适配，不作医疗诊断。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- NOTIFICATIONS -->
+        <div class="overlay sheet-overlay" id="notifyOverlay" aria-hidden="true">
+          <div class="scrim" data-close="notifyOverlay"></div>
+          <div class="sheet">
+            <div class="sheet-handle"></div>
+            <div class="sheet-head"><div><p class="eyebrow">INBOX</p><h2>山野消息</h2></div><button class="icon-btn" data-close="notifyOverlay" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button></div>
+            <div class="notice-list">
+              <button class="notice-row is-unread"><span class="notice-icon lime"><svg class="icon"><use href="#i-exo"/></svg></span><div><strong>Aster H3 已为你留位</strong><p>本周六 07:50 送达云栖竹径北门，电量 100%。</p><span>2 分钟前</span></div></button>
+              <button class="notice-row is-unread"><span class="notice-icon"><svg class="icon"><use href="#i-sun"/></svg></span><div><strong>周六天气更新</strong><p>晴，18°C，山脊风力 3 级。适合轻量路线。</p><span>1 小时前</span></div></button>
+              <button class="notice-row"><span class="notice-icon"><svg class="icon"><use href="#i-shield"/></svg></span><div><strong>独行守护周报</strong><p>你已连续 3 次独立出行，紧急联系人同步正常。</p><span>昨天</span></div></button>
+            </div>
+            <button class="sheet-primary" data-close="notifyOverlay">全部已读</button>
+          </div>
+        </div>
+
+        <!-- FILTER -->
+        <div class="overlay sheet-overlay" id="filterOverlay" aria-hidden="true">
+          <div class="scrim" data-close="filterOverlay"></div>
+          <div class="sheet">
+            <div class="sheet-handle"></div>
+            <div class="sheet-head"><div><p class="eyebrow">FILTER TRAILS</p><h2>筛选路线</h2></div><button class="icon-btn" data-close="filterOverlay" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button></div>
+            <div class="filter-group"><p class="filter-label">通行方式</p><div class="choice-row" data-single><button class="choice is-on">全部</button><button class="choice">轮椅可达</button><button class="choice">外骨骼</button><button class="choice">义肢</button><button class="choice">视障友好</button></div></div>
+            <div class="filter-group"><p class="filter-label">难度</p><div class="choice-row" data-single><button class="choice">L1 轻松</button><button class="choice is-on">L2 轻量</button><button class="choice">L3 挑战</button></div></div>
+            <div class="filter-group"><p class="filter-label">单程距离</p><div class="choice-row" data-single><button class="choice is-on">10 km 内</button><button class="choice">5 km 内</button><button class="choice">3 km 内</button></div></div>
+            <div class="toggle-row"><div><strong>只看有换电点</strong><span>沿途可更换电池或充电</span></div><button class="switch is-on" aria-label="只看有换电点"><i></i></button></div>
+            <button class="sheet-primary" id="applyFilter">查看 6 条路线</button>
+          </div>
+        </div>
+
+        <!-- ROUTE DETAIL -->
+        <div class="overlay detail-overlay" id="routeOverlay" aria-hidden="true">
+          <div class="detail-scroll">
+            <div class="detail-hero">
+              <img id="rdHero" src="assets/forest-deep.jpg" alt="云栖竹径">
+              <div class="detail-hero-shade"></div>
+              <div class="detail-topbar">
+                <button class="glass-round" data-close="routeOverlay" aria-label="返回"><svg class="icon"><use href="#i-arrow-left"/></svg></button>
+                <div class="detail-top-actions"><button class="glass-round js-save" aria-label="收藏"><svg class="icon"><use href="#i-bookmark"/></svg></button><button class="glass-round" id="rdShare" aria-label="分享"><svg class="icon"><use href="#i-share"/></svg></button></div>
+              </div>
+              <div class="detail-hero-copy">
+                <div class="detail-tags"><span class="tag tag-lime" id="rdLevel">L2 轻量</span><span class="tag glass-tag">无障碍环线</span></div>
+                <h1 id="rdTitle">云栖竹径</h1>
+                <p id="rdSub">西湖群山 · 竹林石阶与溪谷</p>
+              </div>
+            </div>
+            <div class="detail-body">
+              <div class="detail-stats">
+                <div><strong id="rdDistance">6.8<small>km</small></strong><span>路线长度</span></div>
+                <div><strong id="rdTime">2:20</strong><span>预计用时</span></div>
+                <div><strong id="rdClimb">312<small>m</small></strong><span>累计爬升</span></div>
+                <div><strong id="rdMatch">96<small>%</small></strong><span>你的适配度</span></div>
+              </div>
+
+              <div class="fit-card">
+                <div class="fit-card-head"><div><p class="eyebrow">YOUR SETUP · 已适配</p><h3>Aster H3 <span>外骨骼</span></h3></div><span class="fit-status"><i></i>在线</span></div>
+                <div class="fit-card-main">
+                  <div class="fit-ring"><span id="rdFitRing">96<small>%</small></span></div>
+                  <div class="fit-metrics">
+                    <div><span>预计耗电</span><strong id="rdBattery">62%</strong><div class="mini-bar"><i style="width:62%"></i></div></div>
+                    <div><span>最大坡度</span><strong id="rdSlope">12° <em>/ 18°</em></strong></div>
+                    <div><span>续航余量</span><strong id="rdRemain">6.2 km</strong></div>
+                  </div>
+                </div>
+                <div class="fit-card-note"><svg class="icon"><use href="#i-bolt"/></svg><span>中途换电 1 次 · 竹影台 3.2 km</span><button class="text-btn" data-gear="aster">装备详情</button></div>
+              </div>
+
+              <section class="detail-section">
+                <div class="detail-section-head"><div><p class="eyebrow">ELEVATION</p><h3>路线剖面</h3></div><span class="sorted" id="rdMaxAlt">最高 420 m</span></div>
+                <div class="elev-chart">
+                  <svg viewBox="0 0 340 130" preserveAspectRatio="none" aria-hidden="true">
+                    <defs><linearGradient id="elevFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9FF6B" stop-opacity=".32"/><stop offset="1" stop-color="#D9FF6B" stop-opacity="0"/></linearGradient></defs>
+                    <g stroke="#DFF7E4" stroke-opacity=".08"><path d="M0 30h340M0 60h340M0 90h340M0 120h340"/></g>
+                    <path d="M0 105 C18 103 26 94 46 92 S76 99 96 88 121 63 145 66 168 82 193 70 221 39 246 45 273 60 297 47 320 23 340 31 V130 H0Z" fill="url(#elevFill)"/>
+                    <path d="M0 105 C18 103 26 94 46 92 S76 99 96 88 121 63 145 66 168 82 193 70 221 39 246 45 273 60 297 47 320 23 340 31" fill="none" stroke="#D9FF6B" stroke-width="2.1"/>
+                    <path d="M0 105 C18 103 26 94 46 92" fill="none" stroke="#FFB86B" stroke-width="2.8"/>
+                    <g><line x1="145" y1="25" x2="145" y2="112" stroke="#D9FF6B" stroke-opacity=".4" stroke-dasharray="2 4"/><circle cx="145" cy="66" r="4.5" fill="#08120D" stroke="#D9FF6B" stroke-width="2"/></g>
+                    <g><line x1="320" y1="10" x2="320" y2="112" stroke="#D9FF6B" stroke-opacity=".4" stroke-dasharray="2 4"/><circle cx="320" cy="23" r="4.5" fill="#08120D" stroke="#D9FF6B" stroke-width="2"/></g>
+                    <g fill="#DFF7E4" font-family="Manrope, sans-serif" font-size="8" opacity=".5"><text x="4" y="124">0 km</text><text x="130" y="124">3.2 km 换电</text><text x="298" y="124">6.8 km</text></g>
+                  </svg>
+                </div>
+                <div class="elev-legend"><span><i></i>缓坡</span><span><i class="orange"></i>注意陡坡</span><span><i class="mint"></i>换电点</span></div>
+              </section>
+
+              <section class="detail-section">
+                <div class="detail-section-head"><div><p class="eyebrow">RISK BAND</p><h3>风险分级</h3></div><span class="risk-badge" id="rdRisk">L2 · 低风险</span></div>
+                <div class="risk-rows">
+                  <div><span>连续坡度</span><strong id="rdSlopeText">≤ 12°</strong><span class="ok"><svg class="icon"><use href="#i-check"/></svg>安全</span></div>
+                  <div><span>台阶 / 断崖</span><strong id="rdTerrain">0 处 / 2 处护栏</strong><span class="ok"><svg class="icon"><use href="#i-check"/></svg>安全</span></div>
+                  <div><span>碎石 / 泥泞段</span><strong id="rdSurface">180 m</strong><span class="warn">缓行</span></div>
+                  <div><span>手机信号</span><strong>4G · 2 段盲区</strong><span class="warn">离线地图</span></div>
+                </div>
+                <div class="risk-callout"><svg class="icon"><use href="#i-shield"/></svg><p>如遇暴雨或设备电量低于 20%，请从 <strong>梅家坞方向 1.4 km</strong> 撤退。最近的避险屋在 2.1 km 处。</p></div>
+              </section>
+
+              <section class="detail-section">
+                <div class="detail-section-head"><div><p class="eyebrow">ON THE WAY</p><h3>沿途支持</h3></div><span class="sorted">3 个节点</span></div>
+                <div class="timeline">
+                  <div class="timeline-item"><span class="timeline-dot"></span><div><strong>08:30 · 云栖竹径北门</strong><p>起点 · 可借轮椅 · 装备交付与调试</p></div><span class="timeline-km">0 km</span></div>
+                  <div class="timeline-item is-lime"><span class="timeline-dot"></span><div><strong>10:10 · 竹影台</strong><p>强制休息 15 分钟 · 换电 · 无障碍卫生间</p></div><span class="timeline-km">3.2 km</span></div>
+                  <div class="timeline-item"><span class="timeline-dot"></span><div><strong>11:50 · 五云山观景台</strong><p>终点 · 接驳车 · 热茶与充电</p></div><span class="timeline-km">6.8 km</span></div>
+                  <div class="timeline-item is-exit"><span class="timeline-dot"></span><div><strong>撤退线 · 梅家坞方向</strong><p>1.4 km 缓下坡 · 全程有信号</p></div><span class="timeline-km">备选</span></div>
+                </div>
+              </section>
+
+              <section class="detail-section">
+                <div class="detail-section-head"><div><p class="eyebrow">FIELD NOTES</p><h3>山野提示</h3></div></div>
+                <div class="tips-card"><div><span>01</span><p>竹林段清晨湿滑，建议开启外骨骼的「防滑辅助」模式。</p></div><div><span>02</span><p>五云山风口体感低 3–4°C，备一件轻量风衣。</p></div><div><span>03</span><p>全程 0 处台阶，但有两段连续缓坡，请在竹影台补电。</p></div></div>
+              </section>
+            </div>
+          </div>
+          <div class="detail-cta">
+            <div class="detail-cta-score"><span>适配度</span><strong id="rdCtaMatch">96%</strong><small>可独立完成</small></div>
+            <button class="primary-btn" id="startNav"><svg class="icon"><use href="#i-navigation"/></svg>开始导航</button>
+          </div>
+        </div>
+
+        <!-- GEAR DETAIL -->
+        <div class="overlay detail-overlay gear-detail-overlay" id="gearOverlay" aria-hidden="true">
+          <div class="detail-scroll">
+            <div class="gear-detail-hero">
+              <div class="gear-detail-glow"></div>
+              <img id="gdArt" class="gear-detail-art" src="assets/exo-hero.svg" alt="Aster H3">
+              <div class="detail-topbar">
+                <button class="glass-round" data-close="gearOverlay" aria-label="返回"><svg class="icon"><use href="#i-arrow-left"/></svg></button>
+                <div class="detail-top-actions"><button class="glass-round js-gear-save" aria-label="收藏"><svg class="icon"><use href="#i-bookmark"/></svg></button><button class="glass-round" id="gdShare" aria-label="分享"><svg class="icon"><use href="#i-share"/></svg></button></div>
+              </div>
+              <span class="gear-detail-badge" id="gdBadge"><i></i> 为你匹配 98%</span>
+            </div>
+            <div class="detail-body gear-detail-body">
+              <div class="gear-detail-title"><div><p class="eyebrow" id="gdKicker">FLAGSHIP · HIP ASSIST</p><h1 id="gdName">Aster H3</h1><p id="gdSub">髋关节助力外骨骼 · 为长距离缓坡设计</p></div><div class="gear-rating"><svg class="icon"><use href="#i-star"/></svg><strong id="gdRating">4.9</strong><span>128 次租赁</span></div></div>
+
+              <div class="price-panel"><div><span>日租价格</span><strong id="gdPrice">¥168</strong><small>/ 日</small></div><span class="deposit">押金免 · 含保险</span></div>
+
+              <div class="spec-grid">
+                <div><span>单次续航</span><strong id="gdSpec1">18 km</strong></div>
+                <div><span>助力提升</span><strong id="gdSpec2">30%</strong></div>
+                <div><span>整机重量</span><strong id="gdSpec3">7.8 kg</strong></div>
+                <div><span>适配坡度</span><strong id="gdSpec4">18°</strong></div>
+              </div>
+
+              <section class="detail-section">
+                <div class="detail-section-head"><div><p class="eyebrow">WHY IT FITS</p><h3>它如何帮你</h3></div></div>
+                <div class="feature-list">
+                  <div><span class="feature-icon"><svg class="icon"><use href="#i-bolt"/></svg></span><div><strong>上坡时，替你多走一步</strong><p>髋关节感知步态，在爬升段提供最高 30% 助力，下坡自动增加阻尼。</p></div></div>
+                  <div><span class="feature-icon"><svg class="icon"><use href="#i-battery"/></svg></span><div><strong>18 km 续航，可中途换电</strong><p>轻量化电池 1.9 kg，沿途驿站可 30 秒换电，满电交付。</p></div></div>
+                  <div><span class="feature-icon"><svg class="icon"><use href="#i-shield"/></svg></span><div><strong>状态实时上报</strong><p>电量、关节温度与步态异常会同步到 App，低于 20% 自动提醒下撤。</p></div></div>
+                </div>
+              </section>
+
+              <section class="detail-section">
+                <div class="detail-section-head"><div><p class="eyebrow">WHAT'S INCLUDED</p><h3>租金包含</h3></div></div>
+                <div class="included-grid"><span><svg class="icon"><use href="#i-check"/></svg>医用级消毒</span><span><svg class="icon"><use href="#i-check"/></svg>尺寸调试</span><span><svg class="icon"><use href="#i-check"/></svg>备用电池</span><span><svg class="icon"><use href="#i-check"/></svg>山野维保</span><span><svg class="icon"><use href="#i-check"/></svg>意外保险</span><span><svg class="icon"><use href="#i-check"/></svg>起点送达</span></div>
+              </section>
+
+              <section class="detail-section">
+                <div class="detail-section-head"><div><p class="eyebrow">FIT & SIZING</p><h3>适配你的身体</h3></div><span class="sorted">M 码 · 165–178cm</span></div>
+                <div class="size-panel"><div class="size-person"><span class="size-head"></span><span class="size-body"></span><span class="size-legs"></span></div><div><strong>已根据你的适配档案预选 M 码</strong><p>腰围 62–92 cm 可调 · 腿长 78–92 cm · 单侧髋部支撑</p><button class="text-btn" id="gdRefit">重新测量 <svg class="icon"><use href="#i-arrow-right"/></svg></button></div></div>
+              </section>
+            </div>
+          </div>
+          <div class="detail-cta gear-cta">
+            <div class="detail-cta-score"><span>日租</span><strong id="gdCtaPrice">¥168</strong><small>押金免</small></div>
+            <button class="primary-btn" id="bookBtn">选择租期 <svg class="icon"><use href="#i-arrow-right"/></svg></button>
+          </div>
+        </div>
+
+        <!-- FIT FLOW -->
+        <div class="overlay fit-overlay" id="fitOverlay" aria-hidden="true">
+          <div class="fit-top">
+            <button class="glass-round" data-close="fitOverlay" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button>
+            <div class="fit-progress"><i id="fitProgress"></i></div>
+            <span class="fit-step-label" id="fitStepLabel">1 / 3</span>
+          </div>
+          <div class="fit-scroll">
+            <div class="fit-step is-active" data-step="0">
+              <p class="eyebrow">STEP 01 · BODY</p>
+              <h2>先认识你。</h2>
+              <p class="fit-lede">只为匹配装备与路线，不作医疗诊断。</p>
+              <div class="fit-illustration body-illustration">
+                <div class="body-ring"></div>
+                <svg viewBox="0 0 220 200" aria-hidden="true">
+                  <g fill="none" stroke="#D9FF6B" stroke-width="1.6" stroke-linecap="round">
+                    <circle cx="110" cy="38" r="14"/>
+                    <path d="M110 54v56M110 70 84 94M110 70l26 24M110 110l-18 54M110 110l18 54"/>
+                  </g>
+                  <g fill="#D9FF6B"><circle cx="110" cy="38" r="3"/><circle cx="110" cy="70" r="4"/><circle cx="110" cy="110" r="4"/><circle cx="84" cy="94" r="3"/><circle cx="136" cy="94" r="3"/><circle cx="92" cy="164" r="3"/><circle cx="128" cy="164" r="3"/></g>
+                  <g fill="none" stroke="#9BD7B4" stroke-opacity=".5" stroke-width="1"><circle cx="110" cy="97" r="66"/><circle cx="110" cy="97" r="84"/></g>
+                  <g fill="#DFF7E4" font-family="Manrope, sans-serif" font-size="7" opacity=".5"><text x="150" y="36">L1–T12</text><text x="152" y="108">HIP</text><text x="150" y="170">ANKLE</text></g>
+                </svg>
+              </div>
+              <p class="fit-question">你的情况更接近？</p>
+              <div class="choice-grid" data-fit-group="condition">
+                <button class="fit-choice" data-fit-key="vision"><span>视障</span><small>低视力 / 全盲</small></button>
+                <button class="fit-choice" data-fit-key="hearing"><span>听障</span><small>手语 / 耳蜗</small></button>
+                <button class="fit-choice" data-fit-key="upper"><span>上肢缺失</span><small>截肢 / 抓握障碍</small></button>
+                <button class="fit-choice is-on" data-fit-key="lower"><span>下肢缺失</span><small>截肢 / 脊髓损伤</small></button>
+                <button class="fit-choice" data-fit-key="care"><span>护理型</span><small>重度 / 多重障碍</small></button>
+              </div>
+              <div class="fit-param-row">
+                <div><strong>12</strong><span>项身体参数</span></div>
+                <div><strong>3</strong><span>类支持方式</span></div>
+                <div><strong>0</strong><span>元评估费用</span></div>
+              </div>
+              <div class="fit-data-note"><svg class="icon"><use href="#i-shield"/></svg><span>数据加密存储，仅用于装备与路线匹配，可随时删除。</span></div>
+            </div>
+            <div class="fit-step" data-step="1">
+              <p class="eyebrow">STEP 02 · GOAL</p>
+              <h2>这次，想走多远？</h2>
+              <p class="fit-lede">目标决定装备续航与路线强度。</p>
+              <div class="goal-list">
+                <button class="goal-card"><span class="goal-icon"><svg class="icon"><use href="#i-leaf"/></svg></span><div><strong>林间散步</strong><p>2–4 km · 平缓 · 随时休息</p></div><span class="goal-time">半日</span></button>
+                <button class="goal-card is-on"><span class="goal-icon"><svg class="icon"><use href="#i-walk"/></svg></span><div><strong>半日徒步</strong><p>5–8 km · 缓坡 · 一次换电</p></div><span class="goal-time">4h</span></button>
+                <button class="goal-card"><span class="goal-icon"><svg class="icon"><use href="#i-mountain"/></svg></span><div><strong>登顶挑战</strong><p>8 km+ · 陡坡 · 多段爬升</p></div><span class="goal-time">全天</span></button>
+              </div>
+              <div class="fit-note"><svg class="icon"><use href="#i-info"/></svg><p>你上次完成的是 5.2 km / 爬升 260 m。建议从「半日徒步」开始。</p></div>
+              <div class="fit-route-preview">
+                <div class="fit-route-preview-head"><span>按目标已预选</span><strong>2 条路线</strong></div>
+                <div class="fit-route-line"><img src="assets/forest-deep.jpg" alt=""><div><strong>云栖竹径</strong><span>6.8 km · 0 处台阶 · 换电 1 次</span></div><span class="result-chip">96%</span></div>
+              </div>
+            </div>
+            <div class="fit-step" data-step="2">
+              <p class="eyebrow">STEP 03 · RHYTHM</p>
+              <h2>你的山野节奏。</h2>
+              <p class="fit-lede">我们会据此调整助力曲线与休息节点。</p>
+              <div class="rhythm-block"><p class="fit-question">体能节奏</p><div class="segmented" data-single><button>轻松</button><button class="is-on">进阶</button><button>挑战</button></div></div>
+              <div class="rhythm-block"><p class="fit-question">这次是否独自出行？</p><div class="solo-toggle"><div><strong>独自出发</strong><p>开启实时位置共享与 SOS 联动</p></div><button class="switch is-on" aria-label="独自出发"><i></i></button></div></div>
+              <div class="rhythm-block"><p class="fit-question">需要接驳吗？</p><div class="choice-row" data-single><button class="choice is-on">山脚接驳</button><button class="choice">公共交通</button><button class="choice">自行抵达</button></div></div>
+              <div class="fit-live-summary">
+                <div><span>预计出发</span><strong>周六 08:30</strong></div>
+                <div><span>推荐路线</span><strong>云栖竹径</strong></div>
+                <div><span>推荐装备</span><strong>Aster H3</strong></div>
+              </div>
+              <div class="privacy-note"><svg class="icon"><use href="#i-shield"/></svg><p>你的身体信息仅用于本次适配，默认 30 天后删除，不会用于医疗诊断。</p></div>
+            </div>
+            <div class="fit-step fit-result" data-step="3">
+              <div class="result-orbit">
+                <div class="result-ring"><span>96<small>%</small></span></div>
+                <span class="orbit-dot one"></span><span class="orbit-dot two"></span>
+              </div>
+              <p class="eyebrow">YOUR WILDERNESS SETUP</p>
+              <h2>你的山野组合。</h2>
+              <p class="fit-lede">身体、装备与路线，第一次说同一种语言。</p>
+              <div class="result-gear"><img src="assets/exo-hero.svg" alt=""><div><span>推荐辅具</span><strong>Aster H3 外骨骼</strong><p>M 码 · 18 km 续航 · 髋部助力</p></div><span class="result-chip">98%</span></div>
+              <div class="result-route"><img src="assets/forest-deep.jpg" alt=""><div><span>推荐路线</span><strong>云栖竹径 · 无障碍环线</strong><p>6.8 km · 2h 20m · 0 处台阶</p></div><span class="result-chip">96%</span></div>
+              <div class="result-insight"><svg class="icon"><use href="#i-bolt"/></svg><p>预计耗电 62%，在 3.2 km 的竹影台换电一次即可完成。最大坡度 12°，低于设备上限 18°。</p></div>
+              <div class="result-safety"><span class="result-safety-icon"><svg class="icon"><use href="#i-shield"/></svg></span><div><strong>独行守护已接入</strong><p>3 位联系人 · 全程位置共享 · 最近救援站 2.4 km</p></div><span class="live-chip">LIVE</span></div>
+              <div class="result-actions"><button class="primary-btn" id="resultRoute">查看这条路线</button><button class="ghost-btn" id="resultBook">预约装备</button></div>
+            </div>
+          </div>
+          <div class="fit-footer" id="fitFooter"><button class="primary-btn" id="fitNext">下一步 <svg class="icon"><use href="#i-arrow-right"/></svg></button></div>
+        </div>
+
+        <!-- BOOKING -->
+        <div class="overlay sheet-overlay" id="bookingOverlay" aria-hidden="true">
+          <div class="scrim" data-close="bookingOverlay"></div>
+          <div class="sheet booking-sheet">
+            <div class="sheet-handle"></div>
+            <div class="sheet-head"><div><p class="eyebrow">RESERVE GEAR</p><h2 id="bookingTitle">预约 Aster H3</h2></div><button class="icon-btn" data-close="bookingOverlay" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button></div>
+            <div class="booking-product"><img id="bookImg" src="assets/exo-hero.svg" alt=""><div><strong id="bookName">Aster H3 外骨骼</strong><span id="bookSub">M 码 · 18 km 续航 · 含保险</span></div><span id="bookUnit">¥168/日</span></div>
+            <div class="filter-group"><p class="filter-label">取用日期</p><div class="date-row" id="dateRow"><button class="date-chip is-on"><strong>07</strong><span>11月 · 周六</span></button><button class="date-chip"><strong>08</strong><span>11月 · 周日</span></button><button class="date-chip"><strong>14</strong><span>11月 · 周六</span></button></div></div>
+            <div class="filter-group"><p class="filter-label">租期</p><div class="choice-row" id="durationRow"><button class="choice" data-days="1">1 天</button><button class="choice is-on" data-days="2">2 天</button><button class="choice" data-days="3">3 天</button></div></div>
+            <div class="filter-group"><p class="filter-label">交付地点</p><div class="choice-row" data-single><button class="choice is-on">云栖竹径北门</button><button class="choice">龙井村驿站</button><button class="choice">送到家</button></div></div>
+            <div class="booking-summary"><div><span>租金 ¥<b id="sumUnit">168</b> × <b id="sumDays">2</b> 天</span><strong id="sumRent">¥336</strong></div><div><span>保险 + 装备服务</span><strong>¥18</strong></div><div class="booking-total"><span>合计</span><strong id="sumTotal">¥354</strong></div></div>
+            <button class="sheet-primary" id="confirmBooking">确认预约 · <span id="bookPrice">¥354</span></button>
+            <p class="booking-terms">免费取消至 11月6日 18:00 · 押金免</p>
+          </div>
+        </div>
+
+        <!-- SUCCESS -->
+        <div class="overlay success-overlay" id="successOverlay" aria-hidden="true">
+          <div class="success-confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="success-card">
+            <div class="success-mark"><svg class="icon"><use href="#i-check"/></svg></div>
+            <p class="eyebrow">YOU'RE GOING OUTSIDE</p>
+            <h2>山野，已留位。</h2>
+            <p id="successWhen">11月7日 08:30 · 云栖竹径北门<br>Aster H3 会在 07:50 送达并完成调试。</p>
+            <div class="success-summary"><span>订单 #PALA-1107</span><strong>¥354</strong></div>
+            <button class="primary-btn" id="successTrip">查看我的行程</button>
+            <button class="text-btn" data-close="successOverlay">继续逛逛</button>
+          </div>
+        </div>
+
+        <!-- NAVIGATION -->
+        <div class="overlay nav-overlay" id="navOverlay" aria-hidden="true">
+          <svg class="nav-map" viewBox="0 0 390 780" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><linearGradient id="navBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0D2117"/><stop offset="1" stop-color="#06100B"/></linearGradient><filter id="navGlow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+            <rect width="390" height="780" fill="url(#navBg)"/>
+            <g fill="none" stroke="#BFE2C8" stroke-opacity=".11" stroke-width="1.1">
+              <path d="M-40 650c75-60 126-31 173-91s80-150 170-127 91 119 172 78"/>
+              <path d="M-55 690c82-64 136-35 187-98s86-160 182-135 97 127 184 84"/>
+              <path d="M-70 732c89-68 146-39 201-104s92-170 195-143 104 135 197 90"/>
+              <path d="M-30 170c80 64 134 29 184 90s86 156 180 131 96-122 178-82"/>
+              <path d="M-45 130c87 68 145 33 199 96s92 165 194 139 104-130 193-88"/>
+              <path d="M70-30c31 85-11 145 36 203s116 64 145 146 5 122 44 182"/>
+              <path d="M112-30c34 91-12 156 39 219s125 69 156 157 5 131 47 195"/>
+              <path d="M285-30c-24 84 10 145-28 199s-91 60-114 139-4 120-34 178"/>
+              <path d="M60 310c55 14 97-12 134 23s34 82 83 101 71-1 119 27"/>
+            </g>
+            <g fill="#D9FF6B" opacity=".05"><circle cx="212" cy="340" r="96"/><circle cx="212" cy="340" r="48"/></g>
+            <path id="navRoutePath" d="M52 702 C90 650 92 606 150 574 C196 548 210 522 234 490 C258 458 286 462 294 426 C304 384 278 352 306 318 C338 282 350 266 352 230" fill="none" stroke="#D9FF6B" stroke-width="6" stroke-linecap="round" filter="url(#navGlow)" opacity=".85"/>
+            <path d="M52 702 C90 650 92 606 150 574 C196 548 210 522 234 490 C258 458 286 462 294 426 C304 384 278 352 306 318 C338 282 350 266 352 230" fill="none" stroke="#F1FFC4" stroke-width="1.5" stroke-dasharray="2 10" stroke-linecap="round"/>
+            <path d="M260 500c24 10 34 26 58 39" fill="none" stroke="#FFB86B" stroke-width="2.4" stroke-dasharray="5 6" stroke-linecap="round"/>
+            <g><circle cx="52" cy="702" r="8" fill="#D9FF6B"/><circle cx="52" cy="702" r="18" fill="none" stroke="#D9FF6B" stroke-opacity=".25"/><circle cx="270" cy="457" r="6" fill="#0A150F" stroke="#D9FF6B" stroke-width="2.5"/><circle cx="352" cy="230" r="8" fill="#0A150F" stroke="#D9FF6B" stroke-width="2.5"/><circle cx="352" cy="230" r="3" fill="#D9FF6B"/></g>
+            <g transform="translate(234,490)"><circle r="22" fill="#D9FF6B" opacity=".12"/><circle r="12" fill="#D9FF6B" opacity=".2"/><circle r="6" fill="#E9FFB0" stroke="#08120D" stroke-width="3"/></g>
+            <g fill="#DFF7E4" font-family="Manrope, sans-serif" font-size="9" opacity=".45"><text x="34" y="730">云栖竹径北门</text><text x="278" y="446">竹影台 · 换电</text><text x="286" y="288">五云山</text></g>
+            <g stroke="#FFB86B" stroke-width="1.2" opacity=".6"><path d="m307 520 10 9M317 520l-10 9"/></g>
+          </svg>
+          <div class="nav-scrim-top"></div>
+          <div class="nav-scrim-bottom"></div>
+          <div class="nav-top">
+            <button class="glass-round" data-close="navOverlay" aria-label="收起导航"><svg class="icon"><use href="#i-chevron-down"/></svg></button>
+            <div class="nav-title"><span class="nav-live"><i></i> 导航中</span><strong>云栖竹径 · 无障碍环线</strong></div>
+            <span class="nav-battery"><svg class="icon"><use href="#i-battery"/></svg>82%</span>
+          </div>
+          <div class="nav-float-card">
+            <div><span>距终点</span><strong>2.4<small>km</small></strong></div>
+            <div><span>预计</span><strong>48<small>min</small></strong></div>
+            <div><span>已爬升</span><strong>186<small>m</small></strong></div>
+          </div>
+          <div class="nav-device-chip"><span class="device-pulse"></span><svg class="icon"><use href="#i-exo"/></svg><span>Aster H3 助力中</span><strong>82%</strong></div>
+          <div class="nav-bottom">
+            <div class="nav-instruction">
+              <div class="turn-icon"><svg class="icon"><use href="#i-arrow-right"/></svg></div>
+              <div><span>前方 120 m</span><strong>右转，进入木栈道</strong><p>坡度 8° · 助力已自动增强</p></div>
+              <button class="voice-btn" id="voiceBtn" aria-label="语音播报"><svg class="icon"><use href="#i-headphones"/></svg></button>
+            </div>
+            <div class="nav-actions">
+              <div class="nav-safety"><span class="safety-line"><i></i> 独行守护 · 位置共享中</span><strong>3 位联系人可见</strong></div>
+              <button class="sos-btn" id="sosBtn" aria-label="长按发起紧急求助"><span class="sos-ring"></span><span class="sos-core">SOS</span></button>
+            </div>
+            <button class="end-nav" id="endNav">结束导航</button>
+          </div>
+        </div>
+
+        <!-- SOS MODAL -->
+        <div class="modal-overlay" id="sosOverlay" aria-hidden="true">
+          <div class="modal-scrim" data-close-modal="sosOverlay"></div>
+          <div class="modal-card sos-modal">
+            <span class="sos-modal-icon"><svg class="icon"><use href="#i-sos"/></svg></span>
+            <p class="eyebrow">EMERGENCY ASSIST</p>
+            <h2>启动紧急求助？</h2>
+            <p>将向 <strong>3 位紧急联系人</strong>发送你的实时位置，并呼叫就近救援站「五云山 02」。设备状态也会一并同步。</p>
+            <div class="sos-contacts"><span>妈</span><span>陈</span><span>站</span><small>妈妈 · 陈默 · 五云山救援站</small></div>
+            <button class="danger-btn" id="sendSos">确认求助</button>
+            <button class="text-btn modal-cancel" data-close-modal="sosOverlay">再想想</button>
+          </div>
+        </div>
+
+        <!-- END NAV MODAL -->
+        <div class="modal-overlay" id="endOverlay" aria-hidden="true">
+          <div class="modal-scrim" data-close-modal="endOverlay"></div>
+          <div class="modal-card">
+            <span class="modal-soft-icon"><svg class="icon"><use href="#i-navigation"/></svg></span>
+            <h2>结束本次导航？</h2>
+            <p>已行走 4.4 km，剩余 2.4 km。结束前，我们仍会把最后位置同步给紧急联系人。</p>
+            <button class="danger-btn ghost-danger" id="confirmEnd">结束导航</button>
+            <button class="text-btn modal-cancel" data-close-modal="endOverlay">继续走</button>
+          </div>
+        </div>
+
+        <div class="toast" id="toast" role="status"><span class="toast-icon"><svg class="icon"><use href="#i-check"/></svg></span><p id="toastText">已完成</p></div>
+      </div>
+    </div>
+
+    <!-- Right companion screen -->
+    <div class="side-device side-right" aria-hidden="true">
+      <div class="phone side-phone">
+        <div class="side-island"></div>
+        <div class="side-screen gear-side">
+          <div class="side-status"><span>9:41</span><span class="side-sig">●●●</span></div>
+          <div class="side-gear-head">
+            <span class="side-back"><svg class="icon"><use href="#i-arrow-left"/></svg></span>
+            <strong>装备详情</strong>
+            <span class="side-back"><svg class="icon"><use href="#i-bookmark"/></svg></span>
+          </div>
+          <div class="side-product">
+            <div class="side-product-glow"></div>
+            <img src="assets/exo-hero.svg" alt="">
+            <span class="side-fit-chip"><i></i> 98% 适配</span>
+          </div>
+          <div class="side-gear-copy">
+            <p class="eyebrow">FLAGSHIP · HIP ASSIST</p>
+            <div class="side-gear-title"><h2>Aster H3</h2><div><strong>¥168</strong><span>/日</span></div></div>
+            <p class="side-gear-sub">髋关节助力外骨骼 · 续航 18 km</p>
+            <div class="side-specs"><div><span>续航</span><strong>18 km</strong></div><div><span>助力</span><strong>30%</strong></div><div><span>重量</span><strong>7.8 kg</strong></div><div><span>坡度</span><strong>18°</strong></div></div>
+            <div class="side-included"><span>消毒</span><span>换电</span><span>维保</span><span>保险</span></div>
+            <div class="side-compat">
+              <div class="side-compat-head"><span>推荐路线</span><strong>96% 适配</strong></div>
+              <div class="side-compat-route"><img src="assets/forest-deep.jpg" alt=""><div><strong>云栖竹径</strong><span>6.8 km · L2 轻量 · 换电 1 次</span></div><svg class="icon"><use href="#i-chevron"/></svg></div>
+            </div>
+            <div class="side-service"><span><svg class="icon"><use href="#i-shield"/></svg>医用级消毒</span><span><svg class="icon"><use href="#i-bolt"/></svg>满电交付</span><span><svg class="icon"><use href="#i-phone"/></svg>山野维保</span></div>
+            <button class="side-cta">选择租期</button>
+          </div>
+        </div>
+      </div>
+      <div class="side-caption"><span>02</span> RENT / 租赁</div>
+    </div>
+  </main>
+
+  <footer class="stage-foot">
+    <div class="foot-index"><span>01 探索</span><span>02 适配</span><span>03 租赁</span><span>04 出发</span></div>
+    <p class="foot-hint"><span class="desktop-hint">左右滑动页面</span><span class="mobile-hint">滑动探索山野</span><i></i>点击体验完整原型</p>
+    <div class="foot-note">PALA © 2026 · MADE FOR THE INDEPENDENT OUTDOORS</div>
+  </footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "爬了么 PALA · 山野无碍",
+  "short_name": "爬了么",
+  "description": "按视障、听障、上肢缺失、下肢缺失与护理型人群，提供路线、辅具租赁与户外服务。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07120D",
+  "theme_color": "#07120D",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

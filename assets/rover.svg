@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 240" fill="none">
+  <defs>
+    <linearGradient id="rFrame" x1="60" y1="80" x2="230" y2="200" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E8FFAD"/>
+      <stop offset="1" stop-color="#94C97F"/>
+    </linearGradient>
+    <radialGradient id="rGlow" cx="0" cy="0" r="1" gradientTransform="translate(142 138) rotate(90) scale(105 130)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F2C58A" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#F2C58A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="142" cy="132" r="112" fill="url(#rGlow)"/>
+  <g stroke="#F3D9B2" stroke-opacity=".13"><circle cx="142" cy="130" r="101"/><circle cx="142" cy="130" r="76" stroke-dasharray="2 8"/></g>
+
+  <g stroke="url(#rFrame)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M81 92h84l22 42h27"/>
+    <path d="M72 146h103l17 30"/>
+    <path d="M165 92v54M81 92 64 139"/>
+    <path d="M72 146 55 177h94l27 22"/>
+    <path d="M198 134l23 43"/>
+  </g>
+  <path d="M88 93c4-22 23-35 45-35h27c17 0 28 11 33 28" stroke="#E9DFC8" stroke-opacity=".42" stroke-width="2" stroke-linecap="round"/>
+  <path d="M77 142h98" stroke="#D9FF6B" stroke-opacity=".4" stroke-width="1.2" stroke-dasharray="3 5"/>
+
+  <g>
+    <circle cx="188" cy="166" r="45" fill="#0A1710" stroke="#D9FF6B" stroke-width="3.5"/>
+    <circle cx="188" cy="166" r="34" fill="none" stroke="#9BD7B4" stroke-opacity=".35" stroke-width="1.4"/>
+    <circle cx="188" cy="166" r="12" fill="#13291B" stroke="#D9FF6B" stroke-width="2"/>
+    <circle cx="188" cy="166" r="3" fill="#D9FF6B"/>
+    <g stroke="#D9FF6B" stroke-width="1.1" opacity=".55">
+      <path d="M188 121v20M188 191v20M143 166h20M213 166h20M156 134l14 14M206 184l14 14M220 134l-14 14M170 184l-14 14"/>
+    </g>
+  </g>
+  <g>
+    <circle cx="82" cy="184" r="28" fill="#0A1710" stroke="#E8C58E" stroke-width="2.5"/>
+    <circle cx="82" cy="184" r="18" fill="none" stroke="#E8C58E" stroke-opacity=".4" stroke-width="1.2"/>
+    <circle cx="82" cy="184" r="6" fill="#13291B" stroke="#E8C58E" stroke-width="1.6"/>
+    <g stroke="#E8C58E" stroke-width="1" opacity=".5"><path d="M82 156v16M82 196v16M54 184h16M94 184h16"/></g>
+  </g>
+  <g stroke="#C7E8A9" stroke-width="2"><path d="M94 120h73l12 19H86Z" fill="#15291C" fill-opacity=".8"/><path d="M93 128h74" opacity=".3"/></g>
+  <g fill="#D9FF6B" opacity=".45" font-family="Manrope, sans-serif" font-size="7" letter-spacing="1.4"><text x="60" y="61">TRAIL</text><text x="60" y="71">ROVER X</text></g>
+</svg>
